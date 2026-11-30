@@ -92,14 +92,14 @@
                         </div>
                     </div>
                 <?php else: ?>
-                    <a class="px-4 py-2 text-[13px] font-bold text-slate-700 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors text-decoration-none" href="<?= url('login') ?>">
+                    <a class="h-10 px-4 inline-flex items-center justify-center text-[13px] font-bold text-slate-700 hover:text-slate-900 rounded-xl hover:bg-slate-100 transition-colors text-decoration-none" href="<?= url('login') ?>">
                         <?= l('login.menu') ?>
                     </a>
 
                     <?php if(settings()->users->register_is_enabled): ?>
-                        <a class="inline-flex items-center gap-2 px-4.5 py-2 rounded-xl bg-blue-600 text-white text-[13px] font-bold hover:bg-blue-700 shadow-xs hover:shadow transition-all text-decoration-none" href="<?= url('register') ?>">
+                        <a class="h-10 px-5 inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 text-white text-[13px] font-bold hover:bg-blue-700 shadow-sm hover:shadow transition-all text-decoration-none whitespace-nowrap" href="<?= url('register') ?>">
                             <span>Get Started</span>
-                            <i class="fas fa-arrow-right text-[11px]"></i>
+                            <i class="fas fa-arrow-right text-[11px] shrink-0"></i>
                         </a>
                     <?php endif ?>
                 <?php endif ?>
@@ -186,9 +186,9 @@
                             <?= l('login.menu') ?>
                         </a>
                         <?php if(settings()->users->register_is_enabled): ?>
-                            <a class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold text-decoration-none hover:bg-blue-700 shadow-xs transition-colors" href="<?= url('register') ?>">
+                            <a class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-600 text-white text-sm font-bold leading-none text-decoration-none hover:bg-blue-700 shadow-xs transition-colors whitespace-nowrap" href="<?= url('register') ?>">
                                 <span>Get Started Free</span>
-                                <i class="fas fa-arrow-right text-xs"></i>
+                                <i class="fas fa-arrow-right text-xs leading-none shrink-0"></i>
                             </a>
                         <?php endif ?>
                     </li>
