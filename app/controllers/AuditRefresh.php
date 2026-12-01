@@ -53,28 +53,17 @@ class AuditRefresh extends Controller {
 
         /* Check for the plan limit */
         $ip_md5 = md5(get_ip());
-        $audits_current_month = get_user_audits_used($this->user);
+        $audits_current_month = is_logged_in() ? get_user_audits_used($this->user) : 0;
 
-        /* Enforce daily limit for Guest users (not logged in) */
+        /* Enforce 2 free website audits limit for Guest users (not logged in) */
         if(!is_logged_in()) {
-            $guest_limit = (int) (settings()->main->guest_audits_limit ?? 5);
+            $guest_limit = get_guest_audits_limit();
+            $guest_audits_used = get_guest_audits_used($ip_md5);
 
-            if ($guest_limit <= 0) {
-                $limit_message = 'Audit limit reached: Guest auditing is disabled. Please register or log in to continue.';
+            if($guest_audits_used >= $guest_limit) {
+                $limit_message = 'You have used your ' . $guest_limit . ' free website checks without login. Please log in and purchase a plan to continue.';
                 Alerts::add_error($limit_message);
-                redirect($error_redirect);
-            }
-
-            $audits_today = db()
-                ->where('uploader_id', $ip_md5)
-                ->where('datetime', date('Y-m-d 00:00:00'), '>=')
-                ->where('datetime', date('Y-m-d 23:59:59'), '<=')
-                ->getValue('audits', 'count(*)');
-
-            if($audits_today >= $guest_limit) {
-                $limit_message = 'Audit limit reached: Guest users can only audit ' . $guest_limit . ' websites per day. Please register or log in to continue.';
-                Alerts::add_error($limit_message);
-                redirect($error_redirect);
+                redirect('login?redirect=plan');
             }
         }
 

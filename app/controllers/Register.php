@@ -242,6 +242,10 @@ class Register extends Controller {
 
                         Logger::users($registered_user['user_id'], 'login.success');
 
+                        if($plan_id == 'free' && $redirect == 'dashboard' && $guest_audits_count > 0) {
+                            $redirect = 'plan';
+                        }
+
                         redirect(append_query_param($redirect, 'welcome=' . $registered_user['user_id']));
                     } else {
 

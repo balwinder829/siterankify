@@ -213,7 +213,8 @@ class Audit extends Controller {
                     ->where('ip_md5', $ip_md5)
                     ->where('type', 'report_view_ip')
                     ->getValue('ip_tracking', '`count`') ?? 0;
-                $view_limit = settings()->main->guest_report_views_limit ?? 10;
+                $configured_guest_views = (int) (settings()->main->guest_report_views_limit ?? 10);
+                $view_limit = $configured_guest_views === -1 ? -1 : max(2, $configured_guest_views);
             }
 
             /* Get archived audits data */
@@ -266,7 +267,7 @@ class Audit extends Controller {
             ];
             $has_full_access = true;
             if(!\Altum\Authentication::is_admin()) {
-                if ($view_limit != -1 && $view_count >= $view_limit) {
+                if ($view_limit != -1 && (is_logged_in() ? $view_count >= $view_limit : $view_count > $view_limit)) {
                     $has_full_access = false;
                 }
             }

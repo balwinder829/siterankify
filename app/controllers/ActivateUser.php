@@ -149,6 +149,10 @@ class ActivateUser extends Controller {
                 /* Clear the cache */
                 cache()->deleteItemsByTag('user_id=' . $user->user_id);
 
+                if($user->type != 1 && $user->plan_id == 'free' && $redirect == 'dashboard' && $guest_audits_count > 0) {
+                    $redirect = 'plan';
+                }
+
                 redirect(append_query_param($redirect, 'welcome=' . $user->user_id));
 
                 break;

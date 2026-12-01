@@ -322,7 +322,9 @@
                 }
 
                 if (!response.ok || data.status === 'error') {
-                    throw new Error(data.message || 'Server error');
+                    const err = new Error(data.message || 'Server error');
+                    err.data = data;
+                    throw err;
                 }
 
                 if(data.url) {
@@ -334,7 +336,12 @@
                 if(document.body.contains(overlay)) {
                     document.body.removeChild(overlay);
                 }
-                alert('Audit Failed: ' + error.message);
+                if(error.data && error.data.limit_reached && error.data.redirect_url) {
+                    alert(error.message.replace(/<[^>]*>/g, ''));
+                    window.location.href = error.data.redirect_url;
+                    return;
+                }
+                alert('Audit Failed: ' + error.message.replace(/<[^>]*>/g, ''));
             });
         }
     });

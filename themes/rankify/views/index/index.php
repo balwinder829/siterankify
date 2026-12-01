@@ -16,13 +16,17 @@
 
         <!-- Main Audit Form Card with enhanced width, height, and premium elevation -->
         <div class="max-w-3xl mx-auto relative">
+            <?= \Altum\Alerts::output_alerts() ?>
             
             <div class="absolute -inset-2 rounded-3xl opacity-25 blur-2xl pointer-events-none -z-10"
                  style="background: radial-gradient(circle at 20% 30%, #1084cd 0%, transparent 60%), radial-gradient(circle at 80% 70%, #14b8a6 0%, transparent 60%);">
             </div>
 
             <div class="bg-white p-2.5 sm:p-3 rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/60 relative z-10">
-                <form action="<?= is_logged_in() ? url('dashboard') : url('register') ?>" method="get" id="index_audit_form" class="relative">
+                <form action="<?= url('audit-create') ?>" method="post" id="index_audit_form" class="relative" data-show-progress>
+                    <input type="hidden" name="token" value="<?= \Altum\Csrf::get('token') ?>" />
+                    <input type="hidden" name="type" value="single" />
+                    <input type="hidden" name="is_public" value="1" />
                     <div class="flex flex-col sm:flex-row items-stretch sm:items-center bg-slate-50 hover:bg-slate-100/70 focus-within:bg-white border border-slate-200 rounded-xl p-2 sm:p-2.5 gap-2.5 transition-all">
                         
                         <!-- Input Box with clean globe icon and larger text -->
@@ -31,13 +35,13 @@
                                 <i class="fas fa-globe text-slate-400 text-base sm:text-lg"></i>
                                 <span class="text-sm font-semibold text-slate-400 hidden xs:inline">https://</span>
                             </div>
-                            <input type="url" name="url" id="index_url_input"
+                            <input type="text" name="url" id="index_url_input"
                                 class="w-full bg-transparent text-slate-900 text-base sm:text-lg font-medium border-0 focus:outline-none focus:ring-0 p-0 m-0 placeholder:text-slate-400"
-                                placeholder="example.com/" required="required" autocomplete="off" />
+                                placeholder="example.com/" maxlength="2048" required="required" autocomplete="off" />
                         </div>
 
                         <!-- Submit Button with prominent size -->
-                        <button type="submit"
+                        <button type="submit" name="submit" data-is-ajax
                             class="h-12 sm:h-13 px-8 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm sm:text-base transition-all whitespace-nowrap cursor-pointer inline-flex items-center justify-center gap-2.5 border-0 shrink-0 shadow-md shadow-blue-500/25 group">
                             <span>Start audit</span>
                             <i class="fas fa-arrow-right text-sm transition-transform group-hover:translate-x-1"></i>
@@ -45,6 +49,33 @@
                     </div>
                 </form>
             </div>
+
+            <!-- Inline Error Container -->
+            <div id="index_audit_error" class="hidden mt-3 text-left rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-xs sm:text-sm font-medium text-rose-800"></div>
+
+            <?php if(!is_logged_in()): ?>
+                <?php
+                $guest_limit = (int) ($data->guest_audits_limit ?? 2);
+                $guest_used = (int) ($data->guest_audits_used ?? 0);
+                $guest_remaining = max(0, $guest_limit - $guest_used);
+                ?>
+                <div class="mt-3.5 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-500 font-medium">
+                    <?php if($guest_remaining > 0): ?>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 font-semibold">
+                            <i class="fas fa-bolt text-blue-600 text-[11px]"></i>
+                            <?= $guest_remaining ?> of <?= $guest_limit ?> free website <?= $guest_remaining === 1 ? 'check' : 'checks' ?> remaining without login
+                        </span>
+                    <?php else: ?>
+                        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200 font-semibold">
+                            <i class="fas fa-lock text-amber-600 text-[11px]"></i>
+                            <span>Free guest limit reached (<?= $guest_limit ?>/<?= $guest_limit ?>).</span>
+                            <a href="<?= url('login?redirect=plan') ?>" class="text-blue-600 hover:underline font-bold">Login</a>
+                            <span>or</span>
+                            <a href="<?= url('register?redirect=plan') ?>" class="text-blue-600 hover:underline font-bold">Sign up &amp; buy a plan</a>
+                        </span>
+                    <?php endif ?>
+                </div>
+            <?php endif ?>
         </div>
 
     </div>
@@ -412,8 +443,210 @@ $double_testimonials = array_merge($testimonials_list, $testimonials_list);
 </section>
 <?php endif ?>
 
+<!-- Guest Free Limit Reached Modal -->
+<div id="guest_limit_modal" class="hidden fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm font-sans" role="dialog" aria-modal="true" aria-labelledby="guest_limit_modal_title">
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-8 text-center relative">
+        <button type="button" onclick="document.getElementById('guest_limit_modal').classList.add('hidden')" class="absolute top-4 right-4 h-8 w-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center border-0 cursor-pointer transition-colors" aria-label="Close">
+            <i class="fas fa-times text-xs"></i>
+        </button>
+
+        <div class="h-14 w-14 mx-auto mb-4 rounded-2xl bg-amber-50 text-amber-500 border border-amber-200 flex items-center justify-center">
+            <i class="fas fa-lock text-2xl"></i>
+        </div>
+
+        <h3 id="guest_limit_modal_title" class="text-xl font-extrabold text-slate-900 mb-2">Free Guest Limit Reached</h3>
+        <p id="guest_limit_modal_message" class="text-sm text-slate-600 leading-relaxed mb-6">
+            You have checked your 2 free websites without logging in. Please log in or create an account and purchase a plan to continue auditing websites.
+        </p>
+
+        <div class="space-y-2.5">
+            <a id="guest_limit_login_btn" href="<?= url('login?redirect=plan') ?>" class="w-full py-3 px-5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 text-decoration-none">
+                <i class="fas fa-sign-in-alt"></i>
+                <span>Login &amp; Purchase Plan</span>
+            </a>
+            <a id="guest_limit_register_btn" href="<?= url('register?redirect=plan') ?>" class="w-full py-3 px-5 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 text-decoration-none">
+                <i class="fas fa-user-plus"></i>
+                <span>Create Account &amp; Choose Plan</span>
+            </a>
+            <a id="guest_limit_plan_btn" href="<?= url('plan') ?>" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-2 text-decoration-none">
+                <i class="fas fa-crown text-amber-500"></i>
+                <span>View Pricing Plans</span>
+            </a>
+        </div>
+    </div>
+</div>
+
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+    const indexAuditForm = document.getElementById('index_audit_form');
+    const indexUrlInput = document.getElementById('index_url_input');
+    const indexAuditError = document.getElementById('index_audit_error');
+
+    if(indexAuditForm && indexUrlInput) {
+        indexAuditForm.addEventListener('submit', event => {
+            event.preventDefault();
+
+            if(indexAuditError) {
+                indexAuditError.classList.add('hidden');
+                indexAuditError.textContent = '';
+            }
+
+            let rawUrl = indexUrlInput.value.trim();
+            if(!rawUrl) {
+                indexUrlInput.focus();
+                return;
+            }
+
+            const lowercaseUrl = rawUrl.toLowerCase();
+            if(!lowercaseUrl.startsWith('http://') && !lowercaseUrl.startsWith('https://')) {
+                rawUrl = `https://${rawUrl}`;
+                indexUrlInput.value = rawUrl;
+            }
+
+            const submitBtn = indexAuditForm.querySelector('button[type="submit"]');
+            if(submitBtn) submitBtn.disabled = true;
+
+            const overlay = document.createElement('div');
+            overlay.id = 'audit-progress-overlay';
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(15, 23, 42, 0.6);
+                z-index: 9999;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+            `;
+
+            overlay.innerHTML = `
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-8 text-center max-w-md w-[90%] font-sans">
+                    <div class="h-16 w-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-inner">
+                        <i class="fas fa-bolt text-2xl animate-bounce text-amber-500"></i>
+                    </div>
+                    <h2 class="text-xl font-bold text-slate-900 mb-1">Deep Website Audit</h2>
+                    <p class="text-xs text-slate-500 mb-6">Analyzing PageSpeed, meta metrics, security, &amp; technical health...</p>
+                    <div class="relative mb-4">
+                        <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+                            <div class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300" data-progress-bar style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                        <span data-status-text class="flex items-center gap-1.5 text-blue-600">
+                            <i class="fas fa-spinner fa-spin"></i> Initializing Analysis...
+                        </span>
+                        <span data-progress-percentage class="text-slate-900 font-mono">0%</span>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            let percentage = 0;
+            const percentageEl = overlay.querySelector('[data-progress-percentage]');
+            const progressBarEl = overlay.querySelector('[data-progress-bar]');
+            const statusTextEl = overlay.querySelector('[data-status-text]');
+
+            const statuses = [
+                { p: 10, t: 'Fetching page source...' },
+                { p: 25, t: 'Analyzing DOM structure...' },
+                { p: 45, t: 'Evaluating Meta tags & SEO content...' },
+                { p: 65, t: 'Checking accessibility & performance...' },
+                { p: 85, t: 'Performing Google PageSpeed handshake...' },
+                { p: 95, t: 'Finalizing comprehensive report...' }
+            ];
+
+            const interval = setInterval(() => {
+                let increment = 0;
+                if(percentage < 40) increment = Math.random() * 5 + 2;
+                else if(percentage < 75) increment = Math.random() * 2 + 0.5;
+                else if(percentage < 95) increment = Math.random() * 0.5 + 0.1;
+                else increment = 0.1;
+
+                percentage += increment;
+                if(percentage > 99) {
+                    percentage = 99;
+                    clearInterval(interval);
+                }
+
+                const rounded = Math.floor(percentage);
+                percentageEl.innerText = `${rounded}%`;
+                progressBarEl.style.width = `${rounded}%`;
+
+                const currentStatus = statuses.filter(s => rounded >= s.p).pop();
+                if(currentStatus) statusTextEl.innerText = currentStatus.t;
+            }, 600);
+
+            const formData = new FormData(indexAuditForm);
+            formData.append('ajax', 1);
+
+            fetch(indexAuditForm.action, {
+                method: 'POST',
+                body: formData
+            })
+            .then(async response => {
+                const text = await response.text();
+                let data = {};
+                try {
+                    data = JSON.parse(text);
+                } catch(e) {
+                    if(response.redirected) {
+                        window.location.href = response.url;
+                        return null;
+                    }
+                    if(response.ok && response.url && !response.url.endsWith('/audit-create')) {
+                        window.location.href = response.url;
+                        return null;
+                    }
+                    throw new Error('Analysis could not be completed. Please verify the website URL and try again.');
+                }
+
+                if(!response.ok || data.status === 'error') {
+                    const err = new Error(data.message || 'Audit failed. Please try again.');
+                    err.data = data;
+                    throw err;
+                }
+
+                if(data.url) {
+                    window.location.href = data.url;
+                }
+            })
+            .catch(error => {
+                clearInterval(interval);
+                if(document.body.contains(overlay)) {
+                    document.body.removeChild(overlay);
+                }
+                if(submitBtn) submitBtn.disabled = false;
+
+                if(error.data && error.data.limit_reached) {
+                    const modal = document.getElementById('guest_limit_modal');
+                    const modalMsg = document.getElementById('guest_limit_modal_message');
+                    const loginBtn = document.getElementById('guest_limit_login_btn');
+                    const registerBtn = document.getElementById('guest_limit_register_btn');
+                    const planBtn = document.getElementById('guest_limit_plan_btn');
+
+                    if(modalMsg && error.message) modalMsg.innerHTML = error.message;
+                    if(loginBtn && error.data.redirect_url) loginBtn.href = error.data.redirect_url;
+                    if(registerBtn && error.data.register_url) registerBtn.href = error.data.register_url;
+                    if(planBtn && error.data.plan_url) planBtn.href = error.data.plan_url;
+
+                    if(modal) {
+                        modal.classList.remove('hidden');
+                        return;
+                    }
+                }
+
+                if(indexAuditError) {
+                    indexAuditError.innerHTML = error.message;
+                    indexAuditError.classList.remove('hidden');
+                }
+            });
+        });
+    }
+
     document.querySelectorAll('.faq-toggle-btn').forEach(button => {
         button.addEventListener('click', () => {
             const index = button.getAttribute('data-index');

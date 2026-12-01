@@ -1,32 +1,32 @@
 <?php defined('ALTUMCODE') || die() ?>
 
 <div class="modal fade" id="audit_refresh_modal" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" role="document">
-        <div class="modal-content">
-
-            <div class="modal-body">
-                <div class="d-flex justify-content-between mb-3">
-                    <h5 class="modal-title">
-                        <i class="fas fa-fw fa-sm fa-retweet text-dark mr-2"></i>
-                        <?= l('audit_refresh_modal.header') ?>
+    <div class="modal-dialog modal-dialog-centered max-w-md w-full mx-auto" role="document">
+        <div class="modal-content rounded-2xl border border-slate-200 bg-white shadow-2xl overflow-hidden">
+            <div class="p-6 sm:p-7">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <h5 class="text-lg font-extrabold text-slate-900 flex items-center gap-2.5 m-0">
+                        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center text-blue-600 text-sm shrink-0">
+                            <i class="fas fa-retweet"></i>
+                        </span>
+                        <span><?= l('audit_refresh_modal.header') ?></span>
                     </h5>
-                    <button type="button" class="close" data-dismiss="modal" title="<?= l('global.close') ?>">
-                        <span aria-hidden="true">&times;</span>
+                    <button type="button" class="w-8 h-8 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors" data-dismiss="modal" title="<?= l('global.close') ?>">
+                        <span aria-hidden="true" class="text-lg leading-none">&times;</span>
                     </button>
                 </div>
 
-                <p class="text-muted"><?= l('audit_refresh_modal.subheader') ?></p>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6"><?= l('audit_refresh_modal.subheader') ?></p>
 
                 <form name="audit_refresh_modal" method="post" action="<?= url('audit-refresh') ?>" role="form">
                     <input type="hidden" name="token" value="<?= \Altum\Csrf::get() ?>" required="required" />
                     <input type="hidden" name="audit_id" value="" />
 
-                    <div class="mt-4">
-                        <button type="submit" name="submit" class="btn btn-block btn-primary"><?= l('global.submit') ?></button>
+                    <div>
+                        <button type="submit" name="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition-colors cursor-pointer"><?= l('global.submit') ?></button>
                     </div>
                 </form>
             </div>
-
         </div>
     </div>
 </div>

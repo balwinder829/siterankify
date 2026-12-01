@@ -23,6 +23,21 @@ defined('ALTUMCODE') || die();
 
 class AuditCreate extends Controller {
 
+    private function respond_error_or_redirect($message, $redirect_to, $extra = [], $http_code = 400) {
+        if(isset($_POST['ajax'])) {
+            header('Content-Type: application/json');
+            http_response_code($http_code);
+            echo json_encode(array_merge([
+                'status' => 'error',
+                'message' => $message,
+            ], $extra));
+            exit;
+        }
+
+        Alerts::add_error($message);
+        redirect($redirect_to);
+    }
+
     public function index() {
 
         /* Check for any errors - Modified for AJAX stability */
@@ -57,7 +72,16 @@ class AuditCreate extends Controller {
         /* Bypass plan limits */
         if(!$this->user) {
             $this->user = new \stdClass();
-            $this->user->plan_settings = settings()->plan_guest->settings;
+            $this->user->plan_settings = settings()->plan_guest->settings ?? new \stdClass();
+        }
+
+        if(!$this->user->plan_settings) {
+            $this->user->plan_settings = new \stdClass();
+        }
+
+        if(!is_logged_in()) {
+            $this->user->plan_settings->websites_limit = -1;
+            $this->user->plan_settings->audits_per_month_limit = -1;
         }
 
         if($this->user->plan_settings) {
@@ -94,14 +118,9 @@ class AuditCreate extends Controller {
 
         $error_redirect = is_logged_in() ? 'dashboard' : 'seo';
 
-        if(!is_logged_in() && !$this->user->plan_settings->audits_per_month_limit) {
-            redirect($error_redirect);
-        }
-
         /* Team checks */
         if(\Altum\Teams::is_delegated() && !\Altum\Teams::has_access('create.audits')) {
-            Alerts::add_error(l('global.info_message.team_no_access'));
-            redirect('audits');
+            $this->respond_error_or_redirect(l('global.info_message.team_no_access'), 'audits');
         }
 
         /* Check for the plan limit */
@@ -109,73 +128,51 @@ class AuditCreate extends Controller {
         if(is_logged_in()) {
             $total_websites = db()->where('user_id', $this->user->user_id)->getValue('websites', 'count(`website_id`)');
             $audits_current_month = get_user_audits_used($this->user);
+
+            /* Enforce 10 audits limit for Free logged-in users */
+            if(settings()->audits->ip_limit_is_enabled && $this->user->plan_id == 'free') {
+                $total_audits = db()->where('user_id', $this->user->user_id)->getValue('audits', 'count(*)');
+                if($total_audits >= 10) {
+                    $limit_message = 'Audit limit reached: You can audit maximum 10 websites per account in the free plan. Please upgrade to a Pro plan for unlimited audits.';
+                    $this->respond_error_or_redirect($limit_message, $error_redirect, [
+                        'limit_reached' => true,
+                        'redirect_url' => url('plan'),
+                        'plan_url' => url('plan'),
+                    ], 403);
+                }
+            }
+
+            /* Monthly limit check */
+            $is_unlimited_for_free = !settings()->audits->ip_limit_is_enabled && $this->user->plan_id == 'free';
+
+            if(!$is_unlimited_for_free && $this->user->plan_settings->audits_per_month_limit != -1 && $audits_current_month >= $this->user->plan_settings->audits_per_month_limit) {
+                $limit_message = l('global.info_message.plan_feature_limit') . (settings()->payment->is_enabled ? ' <a href="' . url('plan') . '" class="font-weight-bold text-reset">' . l('global.info_message.plan_upgrade') . '.</a>' : null);
+                $this->respond_error_or_redirect($limit_message, $error_redirect, [
+                    'limit_reached' => true,
+                    'redirect_url' => url('plan'),
+                    'plan_url' => url('plan'),
+                ], 403);
+            }
         } else {
-            $audits_current_month = db()
-                ->where('uploader_id', $ip_md5)
-                ->where('MONTH(datetime)', date('m'))
-                ->where('YEAR(datetime)', date('Y'))
-                ->getValue('audits', 'count(*)');
-        }
+            /* Enforce 2 free website audits limit for Guest users (not logged in) */
+            $guest_limit = get_guest_audits_limit();
+            $guest_audits_used = get_guest_audits_used($ip_md5);
+            $normalized_guest_url = get_url($_POST['url'] ?? '', 256, false);
+            $existing_guest_audit = $normalized_guest_url
+                ? db()->where('user_id', null, 'IS')->where('uploader_id', $ip_md5)->where('url_hash', md5($normalized_guest_url))->getOne('audits', ['audit_id'])
+                : null;
 
-        /* Enforce daily limit for Guest users (not logged in) */
-        if(!is_logged_in()) {
-            $guest_limit = (int) (settings()->main->guest_audits_limit ?? 5);
-
-            if ($guest_limit <= 0) {
-                $limit_message = 'Audit limit reached: Guest auditing is disabled. Please register or log in to continue.';
-                Alerts::add_error($limit_message);
-                if(isset($_POST['ajax'])) {
-                    header('Content-Type: application/json');
-                    http_response_code(400);
-                    echo json_encode(['status' => 'error', 'message' => $limit_message]);
-                    exit;
-                }
-                redirect($error_redirect);
+            if(!$existing_guest_audit && $guest_audits_used >= $guest_limit) {
+                $limit_message = 'You have used your ' . $guest_limit . ' free website checks without login. Please log in and purchase a plan to continue.';
+                $this->respond_error_or_redirect($limit_message, 'login?redirect=plan', [
+                    'limit_reached' => true,
+                    'guest_limit' => $guest_limit,
+                    'guest_audits_used' => $guest_audits_used,
+                    'redirect_url' => url('login?redirect=plan'),
+                    'register_url' => url('register?redirect=plan'),
+                    'plan_url' => url('plan'),
+                ], 403);
             }
-
-            $audits_today = db()
-                ->where('uploader_id', $ip_md5)
-                ->where('datetime', date('Y-m-d 00:00:00'), '>=')
-                ->where('datetime', date('Y-m-d 23:59:59'), '<=')
-                ->getValue('audits', 'count(*)');
-
-            if($audits_today >= $guest_limit) {
-                $limit_message = 'Audit limit reached: Guest users can only audit ' . $guest_limit . ' websites per day. Please register or log in to continue.';
-                Alerts::add_error($limit_message);
-                if(isset($_POST['ajax'])) {
-                    header('Content-Type: application/json');
-                    http_response_code(400);
-                    echo json_encode(['status' => 'error', 'message' => $limit_message]);
-                    exit;
-                }
-                redirect($error_redirect);
-            }
-        }
-
-        /* Enforce 10 audits limit for Free/Guest */
-        if(settings()->audits->ip_limit_is_enabled && (!is_logged_in() || $this->user->plan_id == 'free')) {
-             if(is_logged_in()) {
-                 /* 10 per account for logged-in free users */
-                 $total_audits = db()->where('user_id', $this->user->user_id)->getValue('audits', 'count(*)');
-                 $limit_message = 'Audit limit reached: You can audit maximum 10 websites per account in the free plan. Please upgrade to a Pro plan for unlimited audits.';
-             } else {
-                 /* 10 per IP for guests */
-                 $total_audits = db()->where('uploader_id', $ip_md5)->getValue('audits', 'count(*)');
-                 $limit_message = 'Audit limit reached: You can audit maximum 10 websites per IP. Please upgrade to a Pro plan for unlimited audits.';
-             }
-
-             if($total_audits >= 10) {
-                 Alerts::add_error($limit_message);
-                 redirect($error_redirect);
-             }
-        }
-
-        /* Monthly limit check */
-        $is_unlimited_for_guest_or_free = !settings()->audits->ip_limit_is_enabled && (!is_logged_in() || $this->user->plan_id == 'free');
-
-        if(!$is_unlimited_for_guest_or_free && $this->user->plan_settings->audits_per_month_limit != -1 && $audits_current_month >= $this->user->plan_settings->audits_per_month_limit) {
-            Alerts::add_error(l('global.info_message.plan_feature_limit') . (settings()->payment->is_enabled ? ' <a href="' . url('plan') . '" class="font-weight-bold text-reset">' . l('global.info_message.plan_upgrade') . '.</a>' : null));
-            redirect($error_redirect);
         }
 
 
@@ -465,8 +462,7 @@ class AuditCreate extends Controller {
                     $parsed_url = parse_url($_POST['url']);
 
                     if(in_array(get_domain_from_url($_POST['url']), settings()->audits->blacklisted_domains)) {
-                        Alerts::add_field_error('url', l('audits.error_message.blacklisted_domain'));
-                        redirect($error_redirect);
+                        $this->respond_error_or_redirect(l('audits.error_message.blacklisted_domain'), $error_redirect);
                     }
 
                     /* Check for the plan limit */
@@ -475,8 +471,8 @@ class AuditCreate extends Controller {
 
                         /* If its a new website and limit is reached, trigger alert */
                         if(!$website_exists) {
-                            Alerts::add_error(l('global.info_message.plan_feature_limit') . (settings()->payment->is_enabled ? ' <a href="' . url('plan') . '" class="font-weight-bold text-reset">' . l('global.info_message.plan_upgrade') . '.</a>' : null));
-                            redirect($error_redirect);
+                            $limit_message = l('global.info_message.plan_feature_limit') . (settings()->payment->is_enabled ? ' <a href="' . url('plan') . '" class="font-weight-bold text-reset">' . l('global.info_message.plan_upgrade') . '.</a>' : null);
+                            $this->respond_error_or_redirect($limit_message, $error_redirect, ['limit_reached' => true, 'redirect_url' => url('plan')], 403);
                         }
                     }
 
@@ -486,9 +482,8 @@ class AuditCreate extends Controller {
                     try {
                         $response = \Altum\Helpers\Audit::process_request($_POST['url']);
                     } catch(\Exception $exception) {
-                        Alerts::add_field_error('url', $exception->getMessage());
                         @file_put_contents('uploads/audit_debug.log', date('Y-m-d H:i:s') . " - [AUDIT ERROR]: " . $exception->getMessage() . "\n", FILE_APPEND);
-                        redirect($error_redirect);
+                        $this->respond_error_or_redirect($exception->getMessage(), $error_redirect);
                     }
 
                     /* Single URL processing */
@@ -664,7 +659,11 @@ class AuditCreate extends Controller {
                 $score = $audit_data['score'];
 
                 /* Check to see if URL audit exists already for this user */
-                $audit = db()->where('user_id', is_logged_in() ? $this->user->user_id : null)->where('url_hash', md5($data['url']))->getOne('audits');
+                if(is_logged_in()) {
+                    $audit = db()->where('user_id', $this->user->user_id)->where('url_hash', md5($data['url']))->getOne('audits');
+                } else {
+                    $audit = db()->where('user_id', null, 'IS')->where('uploader_id', $ip_md5)->where('url_hash', md5($data['url']))->getOne('audits');
+                }
                 $audit_id = null;
 
                 @file_put_contents('uploads/audit_debug.log', date('Y-m-d H:i:s') . " - [CHECKPOINT: AFTER DB GETONE AUDIT]\n", FILE_APPEND);
@@ -779,6 +778,7 @@ class AuditCreate extends Controller {
                         $guest_audits = session_get('guest_created_audits') ?? [];
                         $guest_audits[] = (int) $audit_id;
                         session_set('guest_created_audits', $guest_audits);
+                        increment_guest_audits_used($ip_md5);
                     }
                 }
 

@@ -298,7 +298,9 @@
                 }
 
                 if (!response.ok || data.status === 'error') {
-                    throw new Error(data.message || 'Server error');
+                    const err = new Error(data.message || 'Server error');
+                    err.data = data;
+                    throw err;
                 }
 
                 if(data.url) {
@@ -309,6 +311,11 @@
                 clearInterval(interval);
                 if(document.body.contains(overlay)) {
                     document.body.removeChild(overlay);
+                }
+                if(error.data && error.data.limit_reached && error.data.redirect_url) {
+                    alert(error.message);
+                    window.location.href = error.data.redirect_url;
+                    return;
                 }
                 alert('Audit Failed: ' + error.message);
             });

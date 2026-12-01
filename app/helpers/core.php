@@ -156,6 +156,34 @@ function get_user_cycle_start($user) {
     return $cycle_start;
 }
 
+function get_guest_audits_limit() {
+    return 2;
+}
+
+function get_guest_audits_used($ip_md5 = null) {
+    $ip_md5 = $ip_md5 ?: md5(get_ip());
+
+    $tracked = (int) (db()
+        ->where('ip_md5', $ip_md5)
+        ->where('type', 'guest_audit_ip')
+        ->getValue('ip_tracking', '`count`') ?? 0);
+
+    $unlinked = (int) (db()
+        ->where('uploader_id', $ip_md5)
+        ->where('user_id', null, 'IS')
+        ->getValue('audits', 'count(*)') ?? 0);
+
+    return max($tracked, $unlinked);
+}
+
+function increment_guest_audits_used($ip_md5 = null) {
+    $ip_md5 = $ip_md5 ?: md5(get_ip());
+    db()->rawQuery(
+        "INSERT INTO ip_tracking (ip_md5, type, count, last_datetime) VALUES (?, 'guest_audit_ip', 1, NOW()) ON DUPLICATE KEY UPDATE count = count + 1, last_datetime = NOW()",
+        [$ip_md5]
+    );
+}
+
 function get_user_audits_used($user) {
     if ($user->plan_id == 'free') {
         $cycle_start = get_user_cycle_start($user);

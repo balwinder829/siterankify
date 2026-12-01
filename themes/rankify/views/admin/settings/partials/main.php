@@ -262,9 +262,9 @@
         </div>
 
         <div class="form-group">
-            <label for="guest_audits_limit"><i class="fas fa-fw fa-sm fa-search text-muted mr-1"></i> Guest Audits Daily Limit</label>
-            <input id="guest_audits_limit" type="number" name="guest_audits_limit" class="form-control" value="<?= settings()->main->guest_audits_limit ?? 5 ?>" />
-            <small class="form-text text-muted">Set how many audits guest users can perform per day from one IP. Set to 0 to disable guest auditing completely.</small>
+            <label for="guest_audits_limit"><i class="fas fa-fw fa-sm fa-search text-muted mr-1"></i> Guest Audits Limit</label>
+            <input id="guest_audits_limit" type="number" name="guest_audits_limit" class="form-control" value="<?= settings()->main->guest_audits_limit ?? 2 ?>" />
+            <small class="form-text text-muted">Free website checks allowed for guest visitors without login (default: 2).</small>
         </div>
 
         <div class="form-group">

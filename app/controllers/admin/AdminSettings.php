@@ -375,7 +375,7 @@ class AdminSettings extends Controller {
                 'sitemap_custom_urls' => $_POST['sitemap_custom_urls'],
                 'sitemap_excluded_urls' => settings()->main->sitemap_excluded_urls ?? '[]',
                 'guest_report_views_limit' => (int) ($_POST['guest_report_views_limit'] ?? 10),
-                'guest_audits_limit' => (int) ($_POST['guest_audits_limit'] ?? 5),
+                'guest_audits_limit' => (int) ($_POST['guest_audits_limit'] ?? 2),
             ]);
 
             /* Write robots.txt if provided */

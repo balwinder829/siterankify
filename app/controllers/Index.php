@@ -139,6 +139,8 @@ class Index extends Controller {
             'total_audits' => $total_audits,
             'blog_posts' => $blog_posts ?? [],
             'testimonials' => $testimonials,
+            'guest_audits_used' => !is_logged_in() ? get_guest_audits_used() : 0,
+            'guest_audits_limit' => get_guest_audits_limit(),
         ];
 
         $view = new \Altum\View('index/index', (array) $this);
