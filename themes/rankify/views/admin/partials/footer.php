@@ -1,10 +1,10 @@
 <?php defined('ALTUMCODE') || die() ?>
 
-<footer class="d-flex flex-column flex-lg-row justify-content-between">
+<footer class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center">
     <div class="mb-3 mb-lg-0">
-        <div class="mb-2"><?= sprintf(l('global.footer.copyright'), date('Y'), settings()->main->title) ?></div>
+        <div class="mb-1 text-dark font-weight-semibold"><?= sprintf(l('global.footer.copyright'), date('Y'), settings()->main->title) ?></div>
 
-        <div>Powered by <img src="<?= ASSETS_FULL_URL . 'images/altumcode.svg' ?>" class="icon-favicon" alt="AltumCode logo" /> <a href="https://siteanalysistool.com/" target="_blank">Siteanalysistool</a>.</div>
+        <div class="small text-muted">Built by <strong class="text-dark">Sortiq Solutions Pvt Ltd</strong></div>
     </div>
 
     <div class="d-flex flex-row flex-truncate">

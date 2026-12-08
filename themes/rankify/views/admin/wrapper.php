@@ -34,9 +34,10 @@
         <link href="<?= settings()->main->favicon_full_url ?>" rel="icon" />
     <?php endif ?>
 
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" media="screen,print">
     <link href="<?= ASSETS_FULL_URL ?>css/siterankify.css?v=<?= PRODUCT_CODE ?>" id="css_theme_style" rel="stylesheet" media="screen,print">
     <?php foreach(['admin-custom.css', 'libraries/select2.css'] as $file): ?>
-        <link href="<?= ASSETS_FULL_URL ?>css/<?= $file ?>?v=<?= PRODUCT_CODE ?>" rel="stylesheet" media="screen,print">
+        <link href="<?= ASSETS_FULL_URL ?>css/<?= $file ?>?v=<?= PRODUCT_CODE ?>_<?= file_exists(ASSETS_PATH . 'css/' . $file) ? filemtime(ASSETS_PATH . 'css/' . $file) : '1' ?>" rel="stylesheet" media="screen,print">
     <?php endforeach ?>
 
     <?= \Altum\Event::get_content('head') ?>
@@ -58,7 +59,7 @@
     <section class="admin-content altum-animate altum-animate-fill-none altum-animate-fade-in">
         <?= $this->views['admin_menu'] ?>
 
-        <div class="p-3 p-lg-5 position-relative">
+        <div class="p-3 p-lg-4 admin-main-body position-relative">
             <?= include_view(THEME_PATH . 'views/admin/partials/admin_version_updates_bar.php') ?>
             <?= include_view(THEME_PATH . 'views/admin/partials/admin_support_bar.php') ?>
             <?= include_view(THEME_PATH . 'views/admin/partials/admin_smtp_setup.php') ?>

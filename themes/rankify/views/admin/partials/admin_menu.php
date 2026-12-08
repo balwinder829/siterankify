@@ -1,42 +1,71 @@
 <?php defined('ALTUMCODE') || die() ?>
 
-<div class="p-3 mt-3 p-lg-0 mt-lg-0">
-    <nav class="navbar navbar-expand-lg navbar-light rounded admin-navbar-top">
-        <div
-            class="navbar-brand text-truncate"
-            data-logo
-            data-light-value="<?= settings()->main->logo_light != '' ? settings()->main->logo_light_full_url : settings()->main->title ?>"
-            data-light-class="<?= settings()->main->logo_light != '' ? 'img-fluid admin-navbar-logo-top' : '' ?>"
-            data-light-tag="<?= settings()->main->logo_light != '' ? 'img' : 'span' ?>"
-            data-dark-value="<?= settings()->main->logo_dark != '' ? settings()->main->logo_dark_full_url : settings()->main->title ?>"
-            data-dark-class="<?= settings()->main->logo_dark != '' ? 'img-fluid admin-navbar-logo-top' : '' ?>"
-            data-dark-tag="<?= settings()->main->logo_dark != '' ? 'img' : 'span' ?>"
+<header class="admin-topbar">
+    <div class="admin-topbar-inner">
+        <div class="admin-topbar-left">
+            <button class="admin-topbar-toggler d-lg-none" type="button" id="admin_menu_toggler" aria-controls="main_navbar" aria-expanded="false" aria-label="<?= l('global.accessibility.toggle_navigation') ?>">
+                <i class="fas fa-bars"></i>
+            </button>
 
-            id="sidebar_title"
-            tabindex="0"
-            data-toggle="tooltip"
-            data-placement="right"
-            data-html="true"
-            data-trigger="hover"
-            data-delay='{ "hide": 5500 }'
-            title="
-            <div class='d-flex text-left flex-column'>
-                <div class='mb-2'><a href='<?= url() ?>' class='text-gray-50 text-decoration-none'>🌐 &nbsp; <?= l('index.menu') ?></a></div>
-                <div><a href='<?= url('dashboard') ?>' class='text-gray-50 text-decoration-none'>🖥️ &nbsp; <?= l('dashboard.menu') ?></a></div>
-            </div>
-            "
-        >
-            <?php if(settings()->main->{'logo_' . \Altum\ThemeStyle::get()} != ''): ?>
-                <img src="<?= settings()->main->{'logo_' . \Altum\ThemeStyle::get() . '_full_url'} ?>" class="img-fluid admin-navbar-logo-top" alt="<?= l('global.accessibility.logo_alt') ?>" />
-            <?php else: ?>
-                <span><?= settings()->main->title ?></span>
-            <?php endif ?>
+            <a href="<?= url('admin/') ?>" class="admin-topbar-logo d-lg-none text-decoration-none" data-logo>
+                <?= include_view(THEME_PATH . 'views/partials/logo.php', ['size' => 'sm']) ?>
+            </a>
+
+            <nav class="admin-topbar-links d-none d-md-flex" aria-label="Quick navigation">
+                <a href="<?= url() ?>" class="admin-topbar-link" target="_blank" rel="noopener">
+                    <i class="fas fa-fw fa-sm fa-globe"></i>
+                    <span><?= l('index.menu') ?></span>
+                </a>
+                <a href="<?= url('dashboard') ?>" class="admin-topbar-link">
+                    <i class="fas fa-fw fa-sm fa-th-large"></i>
+                    <span><?= l('dashboard.menu') ?></span>
+                </a>
+                <a href="<?= url('admin/settings') ?>" class="admin-topbar-link <?= \Altum\Router::$controller == 'AdminSettings' ? 'active' : '' ?>">
+                    <i class="fas fa-fw fa-sm fa-wrench"></i>
+                    <span><?= l('admin_settings.menu') ?></span>
+                </a>
+            </nav>
         </div>
 
-        <ul class="navbar-nav ml-auto">
-            <button class="btn navbar-custom-toggler" type="button" id="admin_menu_toggler" aria-controls="main_navbar" aria-expanded="false" aria-label="<?= l('global.accessibility.toggle_navigation') ?>">
-                <i class="fas fa-fw fa-bars"></i>
-            </button>
-        </ul>
-    </nav>
-</div>
+        <div class="admin-topbar-right">
+            <span class="admin-topbar-status d-none d-sm-inline-flex">
+                <i class="fas fa-shield-alt"></i>
+                <span>Admin Panel</span>
+            </span>
+
+            <?php if(is_logged_in()): ?>
+                <div class="dropdown" id="admin_topbar_profile_dropdown">
+                    <button type="button" class="admin-topbar-profile-btn dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                        <?php if($this->user->avatar): ?>
+                            <img src="<?= \Altum\Uploads::get_full_url('avatars') . $this->user->avatar ?>" class="admin-topbar-avatar" alt="" />
+                        <?php else: ?>
+                            <span class="admin-topbar-avatar-fallback"><?= strtoupper(mb_substr($this->user->name, 0, 1)) ?></span>
+                        <?php endif ?>
+                        <span class="admin-topbar-username d-none d-sm-inline text-truncate"><?= $this->user->name ?></span>
+                        <i class="fas fa-chevron-down admin-topbar-chevron"></i>
+                    </button>
+
+                    <div class="dropdown-menu dropdown-menu-right admin-topbar-dropdown">
+                        <div class="admin-topbar-dropdown-header">
+                            <div class="admin-topbar-dropdown-name text-truncate"><?= $this->user->name ?></div>
+                            <div class="admin-topbar-dropdown-email text-truncate"><?= $this->user->email ?></div>
+                        </div>
+                        <a class="dropdown-item" href="<?= url('account') ?>">
+                            <i class="fas fa-fw fa-sm fa-user-cog mr-2"></i> <?= l('account.menu') ?>
+                        </a>
+                        <a class="dropdown-item" href="<?= url('account-plan') ?>">
+                            <i class="fas fa-fw fa-sm fa-box-open mr-2"></i> <?= l('account_plan.menu') ?>
+                        </a>
+                        <a class="dropdown-item" href="<?= url('dashboard') ?>">
+                            <i class="fas fa-fw fa-sm fa-th-large mr-2"></i> <?= l('dashboard.menu') ?>
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="<?= url('logout') ?>">
+                            <i class="fas fa-fw fa-sm fa-sign-out-alt mr-2"></i> <?= l('global.menu.logout') ?>
+                        </a>
+                    </div>
+                </div>
+            <?php endif ?>
+        </div>
+    </div>
+</header>
