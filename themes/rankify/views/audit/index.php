@@ -22,6 +22,24 @@ if(!function_exists('get_score_color')) {
 /* Check for full access based on user plan */
 $has_full_access = $data->has_full_access;
 
+/* Resolve site/white-label report logo with theme fallback */
+$theme_style = \Altum\ThemeStyle::get();
+$fallback_logo_url = ASSETS_FULL_URL . 'images/' . ($theme_style == 'dark' ? 'logo_dark.png' : 'logo.png') . '?v=' . PRODUCT_CODE;
+$configured_logo_file = settings()->main->{'logo_' . $theme_style} ?? '';
+$configured_logo_url = settings()->main->{'logo_' . $theme_style . '_full_url'} ?? '';
+$report_logo_url = $fallback_logo_url;
+
+if(!empty($configured_logo_file)) {
+    $is_white_label_logo = !empty($this->audit_user->preferences->{'white_label_logo_' . $theme_style}) && $this->audit_user->preferences->{'white_label_logo_' . $theme_style} === $configured_logo_file;
+    $logo_disk_path = $is_white_label_logo
+        ? \Altum\Uploads::get_path('users') . $configured_logo_file
+        : \Altum\Uploads::get_path('logo_' . $theme_style) . $configured_logo_file;
+
+    if(!empty($configured_logo_url) && file_exists($logo_disk_path)) {
+        $report_logo_url = $configured_logo_url;
+    }
+}
+
 $categories = [
     'seo' => [
         'icon' => 'search',
@@ -124,14 +142,39 @@ $categories = [
         </aside>
 
         <!-- Main Report Content (30px mobile / 60px desktop gap between all main sections) -->
-        <div class="audit-report-main lg:col-span-9 min-w-0 flex flex-col gap-[30px] md:gap-[60px]">
+        <div class="audit-report-main lg:col-span-9 min-w-0">
+            <table class="print-layout-table w-full border-collapse">
+                <thead class="print-spacer-head">
+                    <tr>
+                        <td class="print-spacer-top">
+                            <div class="print-header-bar">
+                                <span><?= e(remove_url_protocol_from_url($data->audit->url)) ?> &mdash; Audit Report</span>
+                                <span><?= e(settings()->main->title ?? 'SiteRankify') ?></span>
+                            </div>
+                        </td>
+                    </tr>
+                </thead>
+                <tfoot class="print-spacer-foot">
+                    <tr>
+                        <td class="print-spacer-bottom">
+                            <div class="print-footer-bar">
+                                <span><?= e(\Altum\Date::get($data->audit->datetime, 1)) ?></span>
+                                <span><?= e(remove_url_protocol_from_url(url())) ?></span>
+                            </div>
+                        </td>
+                    </tr>
+                </tfoot>
+                <tbody>
+                    <tr>
+                        <td class="print-page-body">
+                            <div class="audit-report-sections flex flex-col gap-[30px] md:gap-[60px]">
 
             <!-- Overview Main Section -->
             <section id="overview" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-5 sm:p-7 space-y-6">
                 <!-- Report Top Header -->
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-100 d-print-flex">
                     <div class="flex items-center gap-3 min-w-0">
-                        <img src="<?= settings()->main->{'logo_' . \Altum\ThemeStyle::get() . '_full_url'} ?>" class="h-8 sm:h-9 w-auto object-contain shrink-0" alt="<?= settings()->main->title ?>" />
+                        <img src="<?= $report_logo_url ?>" class="h-8 sm:h-9 w-auto object-contain shrink-0" alt="<?= settings()->main->title ?? 'SiteRankify' ?>" onerror="this.onerror=null; this.src='<?= $fallback_logo_url ?>';" />
                         <div class="border-l border-slate-200 pl-3 text-sm font-bold text-slate-500 uppercase tracking-wider hidden sm:block">
                             Audit Report
                         </div>
@@ -246,18 +289,20 @@ $categories = [
                             (user()->plan_id == 1 && !empty(user()->preferences->has_logo_addon))
                         );
                         ?>
-                        <div class="flex flex-wrap items-center gap-3">
-                            <button id="download-report-btn" onclick="downloadReportTrigger()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer border-0">
-                                <i class="fas fa-file-download"></i>
-                                <span>Download Report</span>
-                            </button>
+                        <div class="d-print-none">
+                            <div class="flex flex-wrap items-center gap-3">
+                                <button id="download-report-btn" onclick="downloadReportTrigger()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold shadow-sm transition-all cursor-pointer border-0">
+                                    <i class="fas fa-file-download"></i>
+                                    <span>Download Report</span>
+                                </button>
+                            </div>
+                            <?php if(!is_logged_in()): ?>
+                                <p class="text-xs font-medium text-slate-500 mt-2.5 mb-0 flex items-center gap-1.5">
+                                    <i class="fas fa-lock text-slate-400"></i>
+                                    <span>Login required to download PDF report</span>
+                                </p>
+                            <?php endif; ?>
                         </div>
-                        <?php if(!is_logged_in()): ?>
-                            <p class="text-xs font-medium text-slate-500 mt-2.5 mb-0 flex items-center gap-1.5">
-                                <i class="fas fa-lock text-slate-400"></i>
-                                <span>Login required to download PDF report</span>
-                            </p>
-                        <?php endif; ?>
                     </div>
 
                     <!-- Gauge Score -->
@@ -808,7 +853,7 @@ $categories = [
                                          <div class="p-5 bg-white border border-slate-200/90 rounded-xl shadow-2xs text-center">
                                               <div class="mobile-mockup mx-auto mb-3 relative overflow-hidden bg-white" style="max-width: 240px; border: 10px solid #1e293b; border-radius: 28px; aspect-ratio: 9/19;">
                                                   <div class="absolute inset-0 overflow-y-auto">
-                                                      <img src="https://api.microlink.io/?url=<?= urlencode($data->audit->url) ?>&screenshot=true&meta=false&embed=screenshot.url&viewport.isMobile=true&viewport.width=375&viewport.height=667" class="w-full" alt="Mobile view">
+                                                      <img src="https://api.microlink.io/?url=<?= urlencode($data->audit->url) ?>&screenshot=true&meta=false&embed=screenshot.url&viewport.isMobile=true&viewport.width=375&viewport.height=667" class="w-full" alt="Mobile view" onerror="this.onerror=null; this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22375%22%20height%3D%22667%22%20viewBox%3D%220%200%20375%20667%22%3E%3Crect%20fill%3D%22%23f8fafc%22%20width%3D%22375%22%20height%3D%22667%22%2F%3E%3Ctext%20fill%3D%22%2364748b%22%20font-family%3D%22sans-serif%22%20font-size%3D%2218%22%20font-weight%3D%22bold%22%20x%3D%2250%25%22%20y%3D%2250%25%22%20text-anchor%3D%22middle%22%3EPreview%20Unavailable%3C%2Ftext%3E%3C%2Fsvg%3E'">
                                                   </div>
                                                   <div class="absolute top-0 left-1/2 -translate-x-1/2 w-14 h-4 bg-slate-800 rounded-b-xl z-[2]"></div>
                                               </div>
@@ -1199,7 +1244,7 @@ $categories = [
                                                     <?php endif; ?>
 
                                                     <div>
-                                                        <a href="#" class="text-slate-500 hover:text-blue-600 text-xs font-bold text-decoration-none inline-flex items-center gap-1.5" data-toggle="collapse" data-target="#help_<?= $test ?>">
+                                                        <a href="#" class="text-slate-500 hover:text-blue-600 text-xs font-bold text-decoration-none inline-flex items-center gap-1.5" data-toggle="collapse" data-target="#help_<?= $test ?>" onclick="event.preventDefault();">
                                                             <i class="fas fa-question-circle"></i> What does this mean?
                                                         </a>
                                                     </div>
@@ -1518,6 +1563,11 @@ $categories = [
                 </div>
             <?php endif ?>
 
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </div>
 </div>
@@ -1651,18 +1701,329 @@ $categories = [
         z-index: 2;
     }
 
+    #report_logo_modal .modal-dialog {
+        max-width: 56rem;
+    }
+
+    #pdf_full_preview_modal .modal-dialog {
+        max-width: 64rem;
+    }
+
+    #login_modal .modal-content,
+    #limit_modal .modal-content,
+    #audit_refresh_modal .modal-content,
+    #report_logo_modal .modal-content,
+    #pdf_full_preview_modal .modal-content,
+    #download_logo_ask_modal .modal-content {
+        padding: 0;
+    }
+
+    .print-layout-table,
+    .print-layout-table > tbody,
+    .print-layout-table > tbody > tr,
+    .print-layout-table > tbody > tr > td.print-page-body {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    .print-spacer-head,
+    .print-spacer-foot {
+        display: none;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
     @media print {
+        html,
+        body {
+            display: block;
+            height: auto;
+            min-height: 0;
+            background: #ffffff;
+            overflow: visible;
+        }
+
+        * {
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        header,
+        footer,
         .sticky-sidebar,
         .mobile-category-nav,
         .d-print-none,
+        .headings-toggle,
+        .show-more-links,
+        .solution-lock,
         .solution-lock-content,
         .solution-lock-cta,
-        .solution-lock-overlay {
+        .solution-lock-overlay,
+        button[data-toggle="collapse"],
+        a[data-toggle="collapse"],
+        button[data-toggle="modal"] {
             display: none;
         }
 
+        #audit-report-root,
+        #audit-report-root * {
+            box-sizing: border-box;
+        }
+
+        #audit-report-root {
+            max-width: 100%;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #audit-report-root > .grid {
+            display: block;
+            width: 100%;
+        }
+
         .audit-report-main {
-            grid-column: span 12 / span 12;
+            display: block;
+            width: 100%;
+            max-width: 100%;
+        }
+
+        .print-layout-table {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        .print-spacer-head {
+            display: table-header-group;
+        }
+
+        .print-spacer-foot {
+            display: table-footer-group;
+        }
+
+        .print-layout-table > tbody {
+            display: table-row-group;
+        }
+
+        .print-layout-table > tbody > tr {
+            display: table-row;
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+
+        .print-layout-table > tbody > tr > td.print-page-body {
+            display: table-cell;
+            padding: 0 44px;
+            vertical-align: top;
+        }
+
+        .print-spacer-top {
+            height: 60px;
+            padding: 24px 44px 12px 44px;
+            vertical-align: bottom;
+        }
+
+        .print-spacer-bottom {
+            height: 60px;
+            padding: 12px 44px 24px 44px;
+            vertical-align: top;
+        }
+
+        .print-header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: #64748b;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .print-footer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 500;
+            color: #64748b;
+            border-top: 1px solid #e2e8f0;
+            padding-top: 8px;
+        }
+
+        .audit-report-sections {
+            display: block;
+            width: 100%;
+        }
+
+        #audit-report-root #overview {
+            margin-bottom: 20px;
+            overflow: visible;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            padding: 18px;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+
+        #audit-report-root .audit-section-anchor {
+            margin-bottom: 20px;
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            overflow: visible;
+        }
+
+        #audit-report-root .audit-section-anchor .section-header {
+            display: block;
+            position: relative;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            background: #f8fafc;
+            margin-bottom: 12px;
+            padding: 14px 110px 14px 18px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+            break-after: avoid;
+            page-break-after: avoid;
+        }
+
+        #audit-report-root .audit-section-anchor .section-header > div {
+            display: block;
+            position: relative;
+            padding-left: 42px;
+            min-height: 32px;
+            line-height: 32px;
+        }
+
+        #audit-report-root .audit-section-anchor .section-header > div > span:first-child {
+            position: absolute;
+            left: 0;
+            top: 0;
+        }
+
+        #audit-report-root .audit-section-anchor .section-header > span:last-child {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        #audit-report-root .audit-section-anchor .divide-y {
+            border: 0;
+            background: transparent;
+        }
+
+        #audit-report-root .audit-section-anchor .divide-y > :not([hidden]) ~ :not([hidden]) {
+            --tw-divide-y-reverse: 0;
+            border-top-width: 1px;
+            border-top-style: solid;
+            border-top-color: #cbd5e1;
+            border-bottom-width: 1px;
+        }
+
+        #audit-report-root .audit-section-anchor .divide-y > .test-row:not([hidden]) {
+            display: block;
+            position: relative;
+            padding: 18px 20px 18px 62px;
+            margin-bottom: 14px;
+            border-width: 1px;
+            border-style: solid;
+            border-color: #cbd5e1;
+            border-radius: 12px;
+            background-color: #ffffff;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #audit-report-root .audit-section-anchor .divide-y > .test-row:not([hidden]) > .test-icon-wrapper {
+            position: absolute;
+            left: 18px;
+            top: 18px;
+            margin-top: 0;
+        }
+
+        #audit-report-root .audit-section-anchor .divide-y > #keyword_consistency.test-row:not([hidden]),
+        #audit-report-root .audit-section-anchor .divide-y > #in_page_links.test-row:not([hidden]) {
+            break-inside: auto;
+            page-break-inside: auto;
+        }
+
+        #overview > .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 32%) minmax(0, 44%) minmax(0, 24%);
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        #overview .pdf-monitor-col,
+        #overview .pdf-stats-col,
+        #overview .pdf-gauge-col {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            padding: 0;
+            margin: 0;
+        }
+
+        #overview .pdf-monitor-col .monitor-mockup {
+            max-width: 195px;
+            margin: 0 auto;
+        }
+
+        #overview .pdf-gauge-col .score-gauge-container {
+            width: 132px;
+            height: 132px;
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        #overview .pdf-gauge-col svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .audit-module .grid {
+            display: grid;
+            grid-template-columns: minmax(0, 34%) minmax(0, 66%);
+            align-items: center;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .audit-module .grid > div {
+            min-width: 0;
+        }
+
+        .test-row,
+        .audit-module,
+        .mobile-mockup,
+        table:not(.print-layout-table) tr {
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        .overflow-x-auto {
+            overflow: visible;
+        }
+
+        .heading-item {
+            display: block;
+        }
+
+        .mobile-mockup {
+            max-width: 170px;
         }
     }
 </style>
@@ -1870,14 +2231,14 @@ $categories = [
         const clone = element.cloneNode(true);
 
         let custom_logo_url = '<?php echo $php_has_logo_permission && is_logged_in() && !empty($this->user->preferences->white_label_report_logo) ? \Altum\Uploads::get_full_url('users') . $this->user->preferences->white_label_report_logo : ''; ?>';
-        const global_logo_url = "<?= settings()->main->{'logo_' . \Altum\ThemeStyle::get() . '_full_url'} ?>";
+        const global_logo_url = <?= json_encode($report_logo_url) ?>;
 
         const activeWhiteLabelBranding = withLogo ? (window.pdfCustomBranding || {}) : null;
         if(activeWhiteLabelBranding && activeWhiteLabelBranding.logo) {
             custom_logo_url = activeWhiteLabelBranding.logo;
         }
 
-        const selectorsToRemove = ['.sticky-sidebar', '.mobile-category-nav', '.d-print-none', '.scroll-to-top', '#download-report-btn', '.app-menu', '.solution-lock-cta', '.solution-lock-overlay', '.headings-toggle', '.show-more-links', '.alert', '.d-print-flex'];
+        const selectorsToRemove = ['.sticky-sidebar', '.mobile-category-nav', '.d-print-none', '.scroll-to-top', '#download-report-btn', '.app-menu', '.solution-lock-cta', '.solution-lock-overlay', '.headings-toggle', '.show-more-links', '.alert', '.d-print-flex', '.print-spacer-head', '.print-spacer-foot', 'button[data-toggle="collapse"]', 'a[data-toggle="collapse"]', 'button[data-toggle="modal"]'];
 
         <?php if(!$has_full_access): ?>
         selectorsToRemove.push('.solution-lock-content');
@@ -1899,37 +2260,44 @@ $categories = [
                 clonedMain.parentElement.style.display = 'block';
                 clonedMain.parentElement.style.width = '100%';
             }
+            clonedMain.style.display = 'block';
             clonedMain.style.width = '100%';
             clonedMain.style.maxWidth = '100%';
-            clonedMain.style.gap = '28px';
+        }
+
+        const clonedSections = clone.querySelector('.audit-report-sections');
+        if(clonedSections) {
+            clonedSections.style.display = 'block';
+            clonedSections.style.width = '100%';
         }
 
         const overview = clone.querySelector('#overview');
         if(overview) {
             overview.style.display = 'block';
             overview.style.width = '100%';
-            overview.style.margin = '0';
+            overview.style.margin = '0 0 24px 0';
             overview.style.pageBreakAfter = 'auto';
             overview.style.breakAfter = 'auto';
 
             const overviewGrid = overview.querySelector('.grid');
             if(overviewGrid) {
-                overviewGrid.style.display = 'flex';
-                overviewGrid.style.flexWrap = 'nowrap';
+                overviewGrid.style.display = 'grid';
+                overviewGrid.style.gridTemplateColumns = 'minmax(0, 32%) minmax(0, 44%) minmax(0, 24%)';
                 overviewGrid.style.alignItems = 'center';
                 overviewGrid.style.width = '100%';
-                overviewGrid.style.gap = '24px';
+                overviewGrid.style.gap = '20px';
             }
         }
 
         clone.querySelectorAll('.pdf-monitor-col').forEach(el => {
-            el.style.flex = '0 0 34%';
-            el.style.maxWidth = '34%';
+            el.style.width = '100%';
+            el.style.maxWidth = '100%';
+            el.style.minWidth = '0';
             el.style.textAlign = 'center';
 
             const monitor = el.querySelector('.monitor-mockup');
             if(monitor) {
-                monitor.style.maxWidth = '300px';
+                monitor.style.maxWidth = '280px';
                 monitor.style.margin = '0 auto';
             }
 
@@ -1940,15 +2308,17 @@ $categories = [
         });
 
         clone.querySelectorAll('.pdf-stats-col').forEach(el => {
-            el.style.flex = '0 0 41%';
-            el.style.maxWidth = '41%';
-            el.style.paddingLeft = '1rem';
-            el.style.paddingRight = '1rem';
+            el.style.width = '100%';
+            el.style.maxWidth = '100%';
+            el.style.minWidth = '0';
+            el.style.paddingLeft = '0';
+            el.style.paddingRight = '0';
         });
 
         clone.querySelectorAll('.pdf-gauge-col').forEach(el => {
-            el.style.flex = '0 0 25%';
-            el.style.maxWidth = '25%';
+            el.style.width = '100%';
+            el.style.maxWidth = '100%';
+            el.style.minWidth = '0';
             el.style.textAlign = 'center';
         });
 
@@ -1962,6 +2332,10 @@ $categories = [
         clone.querySelectorAll('.heading-item').forEach(el => {
             el.classList.remove('hidden');
             el.style.display = 'block';
+        });
+
+        clone.querySelectorAll('.divide-y').forEach(el => {
+            el.classList.remove('divide-y', 'divide-slate-100');
         });
 
         clone.querySelectorAll('.test-row').forEach(el => {
@@ -2016,7 +2390,7 @@ $categories = [
 
         // Footer is kept as a separate lightweight brand strip only after the real report content.
         const footerHtml = `
-            <table style="width: 100%; border-top: 2px solid #edf2f7; padding-top: 20px; margin-top: 40px; font-family: sans-serif; color: #718096; font-size: 12px; border-collapse: collapse;">
+            <table style="width: 100%; border-top: 2px solid #edf2f7; padding-top: 14px; margin-top: 12px; font-family: sans-serif; color: #718096; font-size: 12px; border-collapse: collapse;">
                 <tr>
                     <td style="text-align: left; vertical-align: middle; width: 50%;">
                         ${logo_to_use ? `
@@ -2136,11 +2510,60 @@ $categories = [
             }
             #pdf-report-wrapper .audit-report-main,
             .pdf-report-clone .audit-report-main {
-                gap: 28px;
+                display: block;
+                width: 100%;
+                max-width: 100%;
+            }
+            #pdf-report-wrapper .audit-section-anchor,
+            .pdf-report-clone .audit-section-anchor {
+                margin-bottom: 24px;
+                border: 0;
+                border-radius: 0;
+                background: transparent;
+                box-shadow: none;
+                overflow: visible;
+            }
+            #pdf-report-wrapper .audit-section-anchor .divide-y,
+            .pdf-report-clone .audit-section-anchor .divide-y {
+                border: 0;
+                background: transparent;
+            }
+            #pdf-report-wrapper .audit-section-anchor .divide-y > *,
+            .pdf-report-clone .audit-section-anchor .divide-y > * {
+                border-top-width: 0;
+            }
+            #pdf-report-wrapper .audit-section-anchor .section-header,
+            .pdf-report-clone .audit-section-anchor .section-header {
+                border: 1px solid #cbd5e1;
+                border-radius: 12px;
+                background: #f8fafc;
+                margin-bottom: 14px;
+                padding: 16px 20px;
+                page-break-after: avoid;
+                break-after: avoid;
             }
             #pdf-report-wrapper .test-row,
             .pdf-report-clone .test-row {
+                border: 1px solid #cbd5e1;
+                border-radius: 12px;
+                background: #ffffff;
+                margin-bottom: 14px;
                 padding: 1.25rem;
+            }
+            #pdf-report-wrapper .pdf-page-spacer,
+            .pdf-report-clone .pdf-page-spacer {
+                border: 0;
+                margin: 0;
+                padding: 0;
+                background: transparent;
+            }
+            #pdf-report-wrapper #overview,
+            .pdf-report-clone #overview {
+                border: 1px solid #e2e8f0;
+                border-radius: 14px;
+                background: #ffffff;
+                padding: 22px;
+                margin-bottom: 24px;
             }
             #pdf-report-wrapper .overflow-x-auto,
             .pdf-report-clone .overflow-x-auto {
@@ -2261,12 +2684,20 @@ $categories = [
             const elementHeight = el.offsetHeight || el.scrollHeight || 0;
             if(!elementHeight) return;
 
+            let checkHeight = elementHeight;
+            if(el.classList.contains('section-header')) {
+                const nextRow = el.parentElement ? el.parentElement.querySelector('.test-row') : null;
+                if(nextRow && (nextRow.offsetHeight || 0) <= printablePageHeight) {
+                    checkHeight = elementHeight + 14 + (nextRow.offsetHeight || 0);
+                }
+            }
+
             const currentTop = getOffsetTop(el);
             const currentPageIndex = Math.floor(currentTop / printablePageHeight);
             const pageEnd = (currentPageIndex + 1) * printablePageHeight;
 
-            if(currentTop + elementHeight > pageEnd) {
-                if(elementHeight <= printablePageHeight) {
+            if(currentTop + checkHeight > pageEnd) {
+                if(checkHeight <= printablePageHeight) {
                     const spacerHeight = pageEnd - currentTop;
                     if(spacerHeight > 0 && spacerHeight < printablePageHeight) {
                         if(el.tagName.toLowerCase() === 'tr') {
@@ -2281,6 +2712,7 @@ $categories = [
                             spacer.style.height = spacerHeight + 'px';
                             spacer.style.width = '100%';
                             spacer.style.display = 'block';
+                            spacer.style.border = '0';
                             el.parentNode.insertBefore(spacer, el);
                         }
                     }
@@ -2369,14 +2801,29 @@ $categories = [
             loadPdfScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js', () => !!(window.jspdf && window.jspdf.jsPDF) || !!window.jsPDF)
         ]);
 
-        const waitForPdfImages = () => Promise.all(Array.from(wrapper.querySelectorAll('img')).map(img => {
-            if(img.complete) return Promise.resolve();
-            return new Promise(resolve => {
-                img.onload = resolve;
-                img.onerror = resolve;
-                setTimeout(resolve, 1000);
+        const waitForPdfImages = () => {
+            const imagePromises = Array.from(wrapper.querySelectorAll('img')).map(img => {
+                if(img.complete) return Promise.resolve();
+                return new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                    setTimeout(resolve, 1500);
+                });
             });
-        }));
+
+            if(logo_to_use) {
+                imagePromises.push(new Promise(resolve => {
+                    const preloadLogo = new Image();
+                    preloadLogo.crossOrigin = 'anonymous';
+                    preloadLogo.onload = resolve;
+                    preloadLogo.onerror = resolve;
+                    preloadLogo.src = logo_to_use;
+                    setTimeout(resolve, 1500);
+                }));
+            }
+
+            return Promise.all(imagePromises);
+        };
 
         const addCanvasToPdf = (pdf, canvas, pageState) => {
             const pageWidth = pdf.internal.pageSize.getWidth();
@@ -3029,7 +3476,7 @@ $categories = [
                         const mainCard = document.getElementById('overview') || document.querySelector('.container > .card.mb-4') || document.querySelector('.card');
                         if (mainCard) {
                             const clonedCard = mainCard.cloneNode(true);
-                            clonedCard.querySelectorAll('.d-print-none, button, .btn, .card-footer, script').forEach(el => el.remove());
+                            clonedCard.querySelectorAll('.d-print-none, .d-print-flex, button, .btn, .card-footer, script').forEach(el => el.remove());
                             
                             const docContainer = document.getElementById('pdf_full_preview_document');
                             if (docContainer) {

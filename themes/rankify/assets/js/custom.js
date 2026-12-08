@@ -600,3 +600,56 @@ $(document).ready(function() {
         });
     });
 });
+
+/* Auto-dismiss notification alerts after 4 seconds */
+const schedule_alert_auto_dismiss = alert_element => {
+    if(!alert_element || alert_element.dataset.autoDismissScheduled) {
+        return;
+    }
+
+    alert_element.dataset.autoDismissScheduled = 'true';
+
+    setTimeout(() => {
+        if(!alert_element.isConnected) {
+            return;
+        }
+
+        alert_element.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+        alert_element.style.opacity = '0';
+        alert_element.style.transform = 'translateY(-4px)';
+
+        setTimeout(() => {
+            if(alert_element.isConnected) {
+                alert_element.remove();
+            }
+        }, 300);
+    }, 3700);
+};
+
+const init_alert_auto_dismiss = () => {
+    document.querySelectorAll('.alert.altum-animate').forEach(schedule_alert_auto_dismiss);
+
+    if(typeof MutationObserver !== 'undefined' && document.body) {
+        const alert_observer = new MutationObserver(mutations => {
+            mutations.forEach(mutation => {
+                mutation.addedNodes.forEach(node => {
+                    if(node.nodeType !== 1) return;
+
+                    if(node.matches && node.matches('.alert.altum-animate')) {
+                        schedule_alert_auto_dismiss(node);
+                    } else if(node.querySelectorAll) {
+                        node.querySelectorAll('.alert.altum-animate').forEach(schedule_alert_auto_dismiss);
+                    }
+                });
+            });
+        });
+
+        alert_observer.observe(document.body, { childList: true, subtree: true });
+    }
+};
+
+if(document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init_alert_auto_dismiss);
+} else {
+    init_alert_auto_dismiss();
+}

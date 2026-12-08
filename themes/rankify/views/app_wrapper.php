@@ -98,8 +98,8 @@
 
         <!-- SiteRankify Core Design System (Tailwind & Modern CSS) -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <link href="<?= ASSETS_FULL_URL ?>css/siterankify.css?v=<?= PRODUCT_CODE ?>" rel="stylesheet" media="screen,print">
-        <link href="<?= ASSETS_FULL_URL ?>css/libraries/select2.css?v=<?= PRODUCT_CODE ?>" rel="stylesheet" media="screen,print">
+        <link href="<?= ASSETS_FULL_URL ?>css/libraries/select2.css?v=<?= PRODUCT_CODE . '.' . @filemtime(THEME_PATH . 'assets/css/libraries/select2.css') ?>" rel="stylesheet" media="screen,print">
+        <link href="<?= ASSETS_FULL_URL ?>css/siterankify.css?v=<?= PRODUCT_CODE . '.' . @filemtime(THEME_PATH . 'assets/css/siterankify.css') ?>" rel="stylesheet" media="screen,print">
 
         <?= \Altum\Event::get_content('head') ?>
 
@@ -149,9 +149,18 @@
                 <?php require THEME_PATH . 'views/partials/ad_blocker_detector.php' ?>
                 <?php if(\Altum\Plugin::is_active('push-notifications') && settings()->push_notifications->is_enabled) require \Altum\Plugin::get('push-notifications')->path . 'views/partials/push_notifications_js.php' ?>
 
-                <?= $this->views['app_menu'] ?>
+                <!-- Mobile Drawer Toggle Bar (< 1024px only; no header on desktop) -->
+                <div class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between d-print-none">
+                    <button class="h-9 w-9 rounded-xl bg-slate-100 hover:bg-slate-200/90 text-slate-700 hover:text-slate-900 border border-slate-200/90 flex items-center justify-center transition-all focus:outline-none cursor-pointer shadow-2xs shrink-0" type="button" id="app_menu_toggler" data-toggle-sidebar onclick="if(window.toggle_app_sidebar) window.toggle_app_sidebar();" aria-label="<?= l('global.accessibility.toggle_navigation') ?>">
+                        <i class="fas fa-bars text-sm pointer-events-none"></i>
+                    </button>
 
-                <div class="py-3 px-3 sm:px-4 lg:px-6 flex-1">
+                    <a href="<?= url() ?>" class="group inline-flex items-center text-decoration-none" data-logo>
+                        <?= include_view(THEME_PATH . 'views/partials/logo.php', ['size' => 'sm']) ?>
+                    </a>
+                </div>
+
+                <div class="py-4 sm:py-6 px-3 sm:px-4 lg:px-6 flex-1">
                     <?php require THEME_PATH . 'views/partials/ads_header.php' ?>
 
                     <main class="altum-animate altum-animate-fill-none altum-animate-fade-in">
@@ -160,10 +169,6 @@
 
                     <?php require THEME_PATH . 'views/partials/ads_footer.php' ?>
                 </div>
-
-                <div class="mt-auto w-full d-print-none">
-                    <?= $this->views['footer'] ?>
-                </div>
             </section>
         </div>
 
@@ -171,10 +176,8 @@
 
         <?php require THEME_PATH . 'views/partials/js_global_variables.php' ?>
 
-        <?php require THEME_PATH . 'views/partials/enquire_now.php' ?>
-
         <?php foreach(['libraries/jquery.min.js', 'libraries/popper.min.js', 'libraries/bootstrap.min.js', 'custom.js', 'libraries/select2.min.js'] as $file): ?>
-            <script src="<?= ASSETS_FULL_URL ?>js/<?= $file ?>?v=<?= PRODUCT_CODE ?>"></script>
+            <script src="<?= ASSETS_FULL_URL ?>js/<?= $file ?>?v=<?= PRODUCT_CODE . ($file == 'custom.js' ? '.' . @filemtime(THEME_PATH . 'assets/js/custom.js') : null) ?>"></script>
         <?php endforeach ?>
 
         <?php foreach(['libraries/fontawesome.min.js', 'libraries/fontawesome-solid.min.js', 'libraries/fontawesome-brands.modified.js'] as $file): ?>
@@ -230,11 +233,20 @@
             /* Custom select implementation */
     $('select:not([multiple="multiple"]):not([class="input-group-text"]):not([class="custom-select custom-select-sm"]):not([class^="ql"]):not([data-is-not-custom-select])').each(function() {
         let $select = $(this);
-        $select.select2({
-            placeholder: <?= json_encode(l('global.no_data')) ?>,
-                    dir: <?= json_encode(l('direction')) ?>,
+        let select2_options = {
+            dir: <?= json_encode(l('direction')) ?>,
             minimumResultsForSearch: 5,
-        });
+            width: '100%',
+            language: {
+                noResults: () => <?= json_encode(l('global.no_data')) ?>
+            }
+        };
+
+        if($select.attr('data-placeholder')) {
+            select2_options.placeholder = $select.attr('data-placeholder');
+        }
+
+        $select.select2(select2_options);
 
         /* Make sure to trigger the select when the label is clicked as well */
         let selectId = $select.attr('id');

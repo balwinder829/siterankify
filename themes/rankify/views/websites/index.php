@@ -63,14 +63,16 @@
                 <input type="search" name="search" value="<?= $data->filters->search ?>" placeholder="Search domain (e.g. example.com)..." class="w-full h-10 pl-9 pr-3 bg-slate-50 hover:bg-slate-100/70 focus:bg-white rounded-xl text-slate-900 text-xs sm:text-sm font-medium border border-slate-200 focus:border-blue-600 focus:outline-none transition-colors" />
             </div>
 
-            <div class="flex items-center gap-2">
-                <select name="order_by" class="h-10 px-3 bg-slate-50 hover:bg-slate-100/70 focus:bg-white rounded-xl text-slate-900 text-xs font-medium border border-slate-200 focus:border-blue-600 focus:outline-none transition-colors cursor-pointer">
-                    <option value="score" <?= $data->filters->order_by == 'score' ? 'selected' : '' ?>>Sort: Health Score</option>
-                    <option value="total_audits" <?= $data->filters->order_by == 'total_audits' ? 'selected' : '' ?>>Sort: Total Audits</option>
-                    <option value="total_issues" <?= $data->filters->order_by == 'total_issues' ? 'selected' : '' ?>>Sort: Total Issues</option>
-                    <option value="last_datetime" <?= $data->filters->order_by == 'last_datetime' ? 'selected' : '' ?>>Sort: Last Activity</option>
-                    <option value="host" <?= $data->filters->order_by == 'host' ? 'selected' : '' ?>>Sort: Domain Name</option>
-                </select>
+            <div class="flex items-center gap-2 shrink-0">
+                <div class="flex-1 sm:flex-none sm:w-48 min-w-0">
+                    <select name="order_by" class="h-10 w-full px-3 bg-slate-50 hover:bg-slate-100/70 focus:bg-white rounded-xl text-slate-900 text-xs font-medium border border-slate-200 focus:border-blue-600 focus:outline-none transition-colors cursor-pointer">
+                        <option value="score" <?= $data->filters->order_by == 'score' ? 'selected' : '' ?>>Sort: Health Score</option>
+                        <option value="total_audits" <?= $data->filters->order_by == 'total_audits' ? 'selected' : '' ?>>Sort: Total Audits</option>
+                        <option value="total_issues" <?= $data->filters->order_by == 'total_issues' ? 'selected' : '' ?>>Sort: Total Issues</option>
+                        <option value="last_datetime" <?= $data->filters->order_by == 'last_datetime' ? 'selected' : '' ?>>Sort: Last Activity</option>
+                        <option value="host" <?= $data->filters->order_by == 'host' ? 'selected' : '' ?>>Sort: Domain Name</option>
+                    </select>
+                </div>
 
                 <button type="submit" class="h-10 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer border-0 shrink-0">
                     Filter

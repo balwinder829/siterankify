@@ -186,46 +186,39 @@
             overlay.id = 'audit-progress-overlay';
             overlay.style.cssText = `
                 position: fixed;
-                top: 0;
-                left: 0;
+                inset: 0;
                 width: 100%;
                 height: 100%;
-                background: rgba(15, 23, 42, 0.4);
+                background: rgba(15, 23, 42, 0.6);
                 z-index: 9999;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                backdrop-filter: blur(12px) saturate(180%);
-                -webkit-backdrop-filter: blur(12px) saturate(180%);
-                animation: fadeIn 0.4s ease-out;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
             `;
 
             overlay.innerHTML = `
-                <div class="card border-0 shadow-2xl p-4 p-md-5 text-center altum-animate altum-animate-zoom-in" style="width: 90%; max-width: 500px; border-radius: 2rem; background: #ffffff;">
-                    <div class="mb-4">
-                        <div class="spinner-grow text-primary" role="status" style="width: 4rem; height: 4rem;"></div>
+                <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xl p-6 sm:p-8 text-center max-w-md w-[90%] font-sans">
+                    <div class="h-16 w-16 mx-auto mb-4 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-inner">
+                        <i class="fas fa-bolt text-2xl animate-bounce text-amber-500"></i>
                     </div>
-                    <h2 class="h3 font-weight-bold text-dark mb-2">Deep Website Audit</h2>
-                    <p class="text-muted mb-4">Please wait while we perform a comprehensive SEO analysis of your site.</p>
-                    
-                    <div class="position-relative mb-4">
-                        <div class="progress shadow-sm" style="height: 35px; border-radius: 20px; background: #f0f2f5; overflow: hidden;">
-                            <div class="progress-bar progress-bar-animated progress-bar-striped bg-primary" role="progressbar" style="width: 0%; transition: width 0.4s cubic-bezier(0.1, 0.7, 0.1, 1);" data-progress-bar></div>
-                        </div>
-                        <div class="position-absolute w-100 h-100 d-flex align-items-center justify-content-center" style="top: 0; left: 0;">
-                            <span class="font-weight-bold text-dark" style="font-size: 1.1rem;" data-progress-percentage>0%</span>
+                    <h2 class="text-xl font-bold text-slate-900 mb-1">Deep Website Audit</h2>
+                    <p class="text-xs text-slate-500 mb-6">Please wait while we perform a comprehensive SEO analysis of your site.</p>
+
+                    <div class="relative mb-4">
+                        <div class="h-4 w-full bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+                            <div class="h-full bg-gradient-to-r from-blue-600 to-indigo-600 rounded-full transition-all duration-300" data-progress-bar style="width: 0%;"></div>
                         </div>
                     </div>
-                    
-                    <div class="d-flex align-items-center justify-content-center text-primary font-weight-bold mb-0">
-                        <i class="fas fa-search-location mr-2 fa-spin"></i>
-                        <span data-status-text>Initializing Lighthouse Analysis...</span>
+
+                    <div class="flex items-center justify-between text-xs font-bold text-slate-700">
+                        <span data-status-text class="flex items-center gap-1.5 text-blue-600">
+                            <i class="fas fa-spinner fa-spin"></i> Initializing Analysis...
+                        </span>
+                        <span data-progress-percentage class="text-slate-900 font-mono">0%</span>
                     </div>
                 </div>
-                <style>
-                    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-                    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); }
-                </style>
             `;
             document.body.appendChild(overlay);
 
@@ -262,14 +255,8 @@
                 progress_bar.style.width = `${rounded}%`;
 
                 // Update status text based on percentage
-                const currentStatus = statuses.reverse().find(s => rounded >= s.p);
-                // Reverse is required because find returns first match (so we check largest percentage first)
-                // Let's reset the array state
-                statuses.reverse(); 
-                const correctStatus = statuses.slice().reverse().find(s => rounded >= s.p);
-                if (correctStatus) {
-                    status_text.innerHTML = `<i class="fas fa-search-location mr-2 fa-spin"></i> ${correctStatus.t}`;
-                }
+                const currentStatus = statuses.filter(s => rounded >= s.p).pop();
+                if(currentStatus) status_text.innerHTML = `<i class="fas fa-spinner fa-spin"></i> ${currentStatus.t}`;
             }, 600);
 
             // AJAX Submission

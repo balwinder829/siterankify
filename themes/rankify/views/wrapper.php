@@ -98,7 +98,7 @@
 
         <!-- SiteRankify Core Design System (Tailwind & Modern CSS) -->
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-        <link href="<?= ASSETS_FULL_URL ?>css/siterankify.css?v=<?= PRODUCT_CODE ?>" rel="stylesheet" media="screen,print">
+        <link href="<?= ASSETS_FULL_URL ?>css/siterankify.css?v=<?= PRODUCT_CODE . '.' . @filemtime(THEME_PATH . 'assets/css/siterankify.css') ?>" rel="stylesheet" media="screen,print">
 
         <?= \Altum\Event::get_content('head') ?>
 
@@ -115,7 +115,7 @@
         <?php endif ?>
     </head>
 
-    <body class="<?= l('direction') == 'rtl' ? 'rtl' : null ?> <?= in_array(\Altum\Router::$controller, ['Tools', 'Website', 'Audit', 'AuditArchive']) ? 'app' : 'bg-gray-50' ?> font-sans text-gray-900 antialiased <?= \Altum\ThemeStyle::get() == 'dark' ? 'cc--darkmode' : null ?>" data-theme-style="<?= \Altum\ThemeStyle::get() ?>">
+    <body class="<?= l('direction') == 'rtl' ? 'rtl' : null ?> <?= in_array(\Altum\Router::$controller, ['Tools', 'Website', 'Audit', 'AuditArchive']) ? 'app' : 'bg-[#f4f7fc]' ?> font-sans text-gray-900 antialiased <?= \Altum\ThemeStyle::get() == 'dark' ? 'cc--darkmode' : null ?>" data-theme-style="<?= \Altum\ThemeStyle::get() ?>">
         <?php if(!empty(settings()->custom->body_content)): ?>
             <?= settings()->custom->body_content ?>
         <?php endif ?>
@@ -132,7 +132,7 @@
         <?php if(\Altum\Plugin::is_active('pwa') && settings()->pwa->is_enabled && settings()->pwa->display_install_bar) require \Altum\Plugin::get('pwa')->path . 'views/partials/pwa.php' ?>
         <?php if(\Altum\Plugin::is_active('push-notifications') && settings()->push_notifications->is_enabled) require \Altum\Plugin::get('push-notifications')->path . 'views/partials/push_notifications_js.php' ?>
 
-        <div>
+        <div class="d-print-none">
             <?= $this->views['menu'] ?>
         </div>
 
@@ -155,7 +155,7 @@
         <?php require THEME_PATH . 'views/partials/enquire_now.php' ?>
 
         <?php foreach(['libraries/jquery.min.js', 'libraries/popper.min.js', 'libraries/bootstrap.min.js', 'custom.js'] as $file): ?>
-            <script src="<?= ASSETS_FULL_URL ?>js/<?= $file ?>?v=<?= PRODUCT_CODE ?>"></script>
+            <script src="<?= ASSETS_FULL_URL ?>js/<?= $file ?>?v=<?= PRODUCT_CODE . ($file == 'custom.js' ? '.' . @filemtime(THEME_PATH . 'assets/js/custom.js') : null) ?>"></script>
         <?php endforeach ?>
 
         <?php foreach(['libraries/fontawesome.min.js', 'libraries/fontawesome-solid.min.js', 'libraries/fontawesome-brands.modified.js'] as $file): ?>

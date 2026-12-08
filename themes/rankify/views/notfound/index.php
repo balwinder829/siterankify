@@ -1,28 +1,57 @@
 <?php defined('ALTUMCODE') || die(); ?>
 
-<div class="max-w-2xl mx-auto py-3 px-4 font-sans">
-    <div class="bg-white rounded-3xl border border-slate-200/80 p-8 sm:p-12 text-center shadow-xl space-y-6">
+<section class="hero-main-section relative bg-white border-b border-slate-200 overflow-hidden flex items-center font-sans">
+    <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 py-12 sm:py-16 lg:py-20">
         <?= \Altum\Alerts::output_alerts() ?>
 
-        <div class="h-20 w-20 mx-auto rounded-3xl bg-blue-50 text-blue-600 flex items-center justify-center text-4xl border border-blue-100">
-            <i class="fas fa-ghost"></i>
-        </div>
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-[1.12] mb-4 max-w-4xl mx-auto">
+            Page Not Found
+        </h1>
 
-        <div class="space-y-2">
-            <h1 class="text-3xl font-extrabold text-slate-900 tracking-tight">404 - Page Not Found</h1>
-            <p class="text-xs text-slate-500 font-medium leading-relaxed max-w-md mx-auto"><?= l('not_found.subheader') ?></p>
-        </div>
+        <p class="text-base sm:text-lg lg:text-xl text-slate-600 font-normal max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed">
+            <?= l('not_found.subheader') ?>
+        </p>
 
-        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <?php if(is_logged_in()): ?>
-                <a href="<?= url('dashboard') ?>" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all text-decoration-none inline-flex items-center justify-center gap-2">
-                    <i class="fas fa-th-large"></i> <?= l('dashboard.menu') ?>
-                </a>
-            <?php endif ?>
+        <!-- Glowing Hero-Style Error Card -->
+        <div class="max-w-2xl mx-auto relative">
+            <div class="absolute -inset-2 rounded-3xl opacity-25 blur-2xl pointer-events-none -z-10"
+                 style="background: radial-gradient(circle at 20% 30%, #1084cd 0%, transparent 60%), radial-gradient(circle at 80% 70%, #14b8a6 0%, transparent 60%);">
+            </div>
 
-            <a href="<?= url() ?>" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all text-decoration-none inline-flex items-center justify-center gap-2">
-                <i class="fas fa-arrow-left text-xs"></i> <?= l('not_found.button') ?>
-            </a>
+            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-xl shadow-slate-200/60 relative z-10">
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between bg-slate-50 border border-slate-200 rounded-xl p-3 sm:p-3.5 gap-3">
+                    <div class="flex items-center gap-3 px-2 text-left min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 border border-blue-200/80 text-blue-600 flex items-center justify-center shrink-0">
+                            <i class="fas fa-compass text-base"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-sm font-bold text-slate-900 m-0 leading-snug">Error 404 &bull; Missing Page</p>
+                            <p class="text-xs text-slate-500 m-0 truncate">The link may be broken or the page was moved.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
+                        <?php if(is_logged_in()): ?>
+                            <a href="<?= url('dashboard') ?>" class="h-11 px-5 rounded-lg bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-bold text-sm transition-all whitespace-nowrap text-decoration-none inline-flex items-center justify-center gap-2">
+                                <i class="fas fa-th-large text-xs text-slate-500"></i>
+                                <span><?= l('dashboard.menu') ?></span>
+                            </a>
+                        <?php endif ?>
+
+                        <a href="<?= url() ?>" class="h-11 px-6 rounded-lg bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-sm transition-all whitespace-nowrap text-decoration-none inline-flex items-center justify-center gap-2 shadow-md shadow-blue-500/25 group">
+                            <span><?= l('not_found.button') ?></span>
+                            <i class="fas fa-arrow-right text-xs transition-transform group-hover:translate-x-1"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 flex items-center justify-center">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200/80 text-xs font-semibold">
+                    <i class="fas fa-exclamation-circle text-blue-600 text-[11px]"></i>
+                    <span>HTTP 404 &bull; Back on track with SiteRankify SEO Audits</span>
+                </span>
+            </div>
         </div>
     </div>
-</div>
+</section>

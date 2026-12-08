@@ -45,13 +45,13 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
         </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch">
+    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch sr-plans-grid" id="sr_plans_grid">
         <!-- Free Starter -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:border-slate-300 hover:shadow-md transition-all text-left">
+        <div class="sr-plan-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-lg shadow-slate-900/10 text-left">
             <div class="space-y-4">
                 <!-- Card Head (Centered) -->
                 <div class="text-center pb-4 border-b border-slate-100 flex flex-col items-center">
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-extrabold uppercase tracking-wider mb-2">Free Starter</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[11px] font-extrabold uppercase tracking-wider mb-2">Free Starter</span>
                     <h3 class="text-lg font-black text-slate-900 tracking-tight m-0">Starter Scan</h3>
                     <p class="text-xs text-slate-500 m-0 mt-1 font-medium">Basic crawl metrics &amp; test</p>
                     <div class="mt-3 pt-3 border-t border-slate-100 w-full flex flex-col items-center justify-center">
@@ -92,17 +92,17 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
                 <?php elseif(is_logged_in()): ?>
                     <button type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed border-0 text-center" disabled>Included</button>
                 <?php else: ?>
-                    <a href="<?= url('register') ?>" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs text-center transition-all text-decoration-none block border-0 shadow-xs">Get Started</a>
+                    <a href="<?= url('register') ?>" class="sr-plan-cta w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-black text-white font-bold text-xs text-center transition-all text-decoration-none inline-flex items-center justify-center border-0 shadow-xs"><span>Get Started</span><i class="fas fa-arrow-right text-[10px] ml-1.5 sr-plan-cta-arrow"></i></a>
                 <?php endif ?>
             </div>
         </div>
 
         <!-- Premier Lifetime -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:border-slate-300 hover:shadow-md transition-all text-left">
+        <div class="sr-plan-card sr-plan-featured bg-white rounded-2xl border border-blue-200 p-5 flex flex-col justify-between text-left">
             <div class="space-y-4">
                 <!-- Card Head (Centered) -->
                 <div class="text-center pb-4 border-b border-slate-100 flex flex-col items-center">
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[11px] font-extrabold uppercase tracking-wider mb-2">Lifetime Pass</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[11px] font-extrabold uppercase tracking-wider mb-2"><span class="w-1.5 h-1.5 rounded-full bg-[#1084cd] sr-pulse-dot"></span>Lifetime Pass</span>
                     <h3 class="text-lg font-black text-slate-900 tracking-tight m-0">Premier Lifetime</h3>
                     <p class="text-xs text-slate-500 m-0 mt-1 font-medium">Pay once, keep forever</p>
                     <div class="mt-3 pt-3 border-t border-slate-100 w-full flex flex-col items-center justify-center">
@@ -127,11 +127,11 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
                         </li>
                         <li class="flex items-center gap-2">
                             <i class="fas fa-check text-blue-600 text-xs shrink-0"></i>
-                            <span><span id="premier_pdf_limit" data-base="1">1</span> Download PDF Report</span>
+                            <span><span id="premier_pdf_limit" class="inline-block font-bold text-slate-900" data-base="1">1</span> Download PDF Report</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <i class="fas fa-check text-blue-600 text-xs shrink-0"></i>
-                            <span><span id="premier_white_label_limit" data-base="1">1</span> White-Label Client Report</span>
+                            <span><span id="premier_white_label_limit" class="inline-block font-bold text-slate-900" data-base="1">1</span> White-Label Client Report</span>
                         </li>
                         <li class="flex items-center gap-2">
                             <i class="fas fa-check text-blue-600 text-xs shrink-0"></i>
@@ -140,7 +140,7 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
                     </ul>
 
                     <div class="pt-0.5">
-                        <label class="inline-flex items-center gap-2 cursor-pointer text-slate-800 text-[11px] font-semibold select-none m-0 bg-slate-50 hover:bg-slate-100 p-1.5 rounded-lg transition-all border border-slate-200 w-full">
+                        <label id="premier_addon_label" class="inline-flex items-center gap-2 cursor-pointer text-slate-800 text-[11px] font-semibold select-none m-0 bg-slate-50 hover:bg-slate-100 p-1.5 rounded-lg transition-all border border-slate-200 w-full">
                             <input type="checkbox" class="h-3.5 w-3.5 rounded text-blue-600 focus:ring-blue-500 border-slate-300 shrink-0 cursor-pointer" onchange="toggleLogoAddon(this)" />
                             <span data-currency-val data-usd="Add Extra PDF (+$2)" data-inr="Add Extra PDF (+₹180)">Add Extra PDF (<?= $currency_code === 'INR' ? '+₹180' : '+$2' ?>)</span>
                         </label>
@@ -150,21 +150,21 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
 
             <div class="pt-2.5 mt-2.5 border-t border-slate-100">
                 <?php if(is_logged_in() && $this->user->plan_id == '1'): ?>
-                    <a href="<?= url('pay/1?trial_skip=true' . $testing_query) ?>" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none block border-0" data-currency-url data-usd-url="<?= url('pay/1?trial_skip=true&currency=USD' . $testing_query) ?>" data-inr-url="<?= url('pay/1?trial_skip=true&currency=INR' . $testing_query) ?>">Buy Again</a>
+                    <a href="<?= url('pay/1?trial_skip=true' . $testing_query) ?>" class="sr-plan-cta w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none inline-flex items-center justify-center border-0" data-currency-url data-usd-url="<?= url('pay/1?trial_skip=true&currency=USD' . $testing_query) ?>" data-inr-url="<?= url('pay/1?trial_skip=true&currency=INR' . $testing_query) ?>"><span>Buy Again</span><i class="fas fa-arrow-right text-[10px] ml-1.5 sr-plan-cta-arrow"></i></a>
                 <?php elseif(is_logged_in() && in_array($this->user->plan_id, ['2', '3'])): ?>
                     <button type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed border-0 text-center" disabled>Active in Plan</button>
                 <?php else: ?>
-                    <a href="<?= is_logged_in() ? url('pay/1?trial_skip=true' . $testing_query) : (url('register') . ($is_testing ? '?redirect=plan&testing=91a7c5b632ef4801' : '')) ?>" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none block border-0" data-currency-url data-usd-url="<?= is_logged_in() ? url('pay/1?trial_skip=true&currency=USD' . $testing_query) : url('register') ?>" data-inr-url="<?= is_logged_in() ? url('pay/1?trial_skip=true&currency=INR' . $testing_query) : url('register') ?>">Get Premier Lifetime</a>
+                    <a href="<?= is_logged_in() ? url('pay/1?trial_skip=true' . $testing_query) : (url('register') . ($is_testing ? '?redirect=plan&testing=91a7c5b632ef4801' : '')) ?>" class="sr-plan-cta w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none inline-flex items-center justify-center border-0" data-currency-url data-usd-url="<?= is_logged_in() ? url('pay/1?trial_skip=true&currency=USD' . $testing_query) : url('register') ?>" data-inr-url="<?= is_logged_in() ? url('pay/1?trial_skip=true&currency=INR' . $testing_query) : url('register') ?>"><span>Get Premier Lifetime</span><i class="fas fa-arrow-right text-[10px] ml-1.5 sr-plan-cta-arrow"></i></a>
                 <?php endif ?>
             </div>
         </div>
 
         <!-- Monthly Pro -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:border-slate-300 hover:shadow-md transition-all text-left">
+        <div class="sr-plan-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-lg shadow-slate-900/10 text-left">
             <div class="space-y-4">
                 <!-- Card Head (Centered) -->
                 <div class="text-center pb-4 border-b border-slate-100 flex flex-col items-center">
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[11px] font-extrabold uppercase tracking-wider mb-2">Monthly Tier</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[11px] font-extrabold uppercase tracking-wider mb-2">Monthly Tier</span>
                     <h3 class="text-lg font-black text-slate-900 tracking-tight m-0">Monthly Pro</h3>
                     <p class="text-xs text-slate-500 m-0 mt-1 font-medium">Scale with high volume</p>
                     <div class="mt-3 pt-3 border-t border-slate-100 w-full flex flex-col items-center justify-center">
@@ -210,17 +210,17 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
                 <?php elseif(is_logged_in() && $this->user->plan_id == '3'): ?>
                     <button type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed border-0 text-center" disabled>Included in Yearly</button>
                 <?php else: ?>
-                    <a href="<?= is_logged_in() ? url('pay/2?trial_skip=true' . $testing_query) : (url('register') . ($is_testing ? '?redirect=plan&testing=91a7c5b632ef4801' : '')) ?>" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none block border-0">Choose Monthly</a>
+                    <a href="<?= is_logged_in() ? url('pay/2?trial_skip=true' . $testing_query) : (url('register') . ($is_testing ? '?redirect=plan&testing=91a7c5b632ef4801' : '')) ?>" class="sr-plan-cta w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none inline-flex items-center justify-center border-0" data-currency-url data-usd-url="<?= is_logged_in() ? url('pay/2?trial_skip=true&currency=USD' . $testing_query) : url('register') ?>" data-inr-url="<?= is_logged_in() ? url('pay/2?trial_skip=true&currency=INR' . $testing_query) : url('register') ?>"><span>Choose Monthly</span><i class="fas fa-arrow-right text-[10px] ml-1.5 sr-plan-cta-arrow"></i></a>
                 <?php endif ?>
             </div>
         </div>
 
         <!-- Annual Team -->
-        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-xs hover:border-slate-300 hover:shadow-md transition-all text-left">
+        <div class="sr-plan-card bg-white rounded-2xl border border-slate-200/90 p-5 flex flex-col justify-between shadow-lg shadow-slate-900/10 text-left">
             <div class="space-y-4">
                 <!-- Card Head (Centered) -->
                 <div class="text-center pb-4 border-b border-slate-100 flex flex-col items-center">
-                    <span class="inline-block px-3 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[11px] font-extrabold uppercase tracking-wider mb-2">Annual Savings</span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-blue-50 text-blue-600 border border-blue-100 text-[11px] font-extrabold uppercase tracking-wider mb-2">Annual Savings</span>
                     <h3 class="text-lg font-black text-slate-900 tracking-tight m-0">Annual Team</h3>
                     <p class="text-xs text-slate-500 m-0 mt-1 font-medium">Full power &amp; max volume</p>
                     <div class="mt-3 pt-3 border-t border-slate-100 w-full flex flex-col items-center justify-center">
@@ -264,7 +264,7 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
                 <?php if(is_logged_in() && $this->user->plan_id == '3'): ?>
                     <button type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-400 font-bold text-xs cursor-not-allowed border-0 text-center" disabled>Active Plan</button>
                 <?php else: ?>
-                    <a href="<?= is_logged_in() ? url('pay/3?trial_skip=true' . $testing_query) : (url('register') . ($is_testing ? '?redirect=plan&testing=91a7c5b632ef4801' : '')) ?>" class="w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none block border-0">Choose Annual</a>
+                    <a href="<?= is_logged_in() ? url('pay/3?trial_skip=true' . $testing_query) : (url('register') . ($is_testing ? '?redirect=plan&testing=91a7c5b632ef4801' : '')) ?>" class="sr-plan-cta w-full py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs text-center shadow-xs transition-all text-decoration-none inline-flex items-center justify-center border-0" data-currency-url data-usd-url="<?= is_logged_in() ? url('pay/3?trial_skip=true&currency=USD' . $testing_query) : url('register') ?>" data-inr-url="<?= is_logged_in() ? url('pay/3?trial_skip=true&currency=INR' . $testing_query) : url('register') ?>"><span>Choose Annual</span><i class="fas fa-arrow-right text-[10px] ml-1.5 sr-plan-cta-arrow"></i></a>
                 <?php endif ?>
             </div>
         </div>
@@ -327,6 +327,13 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
 </div>
 
 <script>
+function srTriggerPop(el) {
+    if (!el) return;
+    el.classList.remove('sr-price-pop');
+    void el.offsetWidth;
+    el.classList.add('sr-price-pop');
+}
+
 function setCurrency(curr) {
     const isINR = curr === 'INR';
     const chk = document.getElementById('currency_toggle_checkbox');
@@ -336,11 +343,11 @@ function setCurrency(curr) {
     const btnInr = document.getElementById('curr_btn_inr');
     if (btnUsd && btnInr) {
         if (isINR) {
-            btnInr.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-white text-slate-900 shadow-sm";
-            btnUsd.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-transparent text-slate-500 hover:text-slate-900";
+            btnInr.className = "px-5 py-2 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-white text-slate-900 shadow-sm";
+            btnUsd.className = "px-5 py-2 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-transparent text-slate-500 hover:text-slate-900";
         } else {
-            btnUsd.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-white text-slate-900 shadow-sm";
-            btnInr.className = "px-4 py-1.5 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-transparent text-slate-500 hover:text-slate-900";
+            btnUsd.className = "px-5 py-2 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-white text-slate-900 shadow-sm";
+            btnInr.className = "px-5 py-2 rounded-full text-xs font-bold transition-all border-0 cursor-pointer bg-transparent text-slate-500 hover:text-slate-900";
         }
     }
 
@@ -353,7 +360,10 @@ function toggleCurrencySwitch(isINR) {
 
     document.querySelectorAll('[data-currency-val]').forEach(el => {
         const val = isINR ? el.getAttribute('data-inr') : el.getAttribute('data-usd');
-        if (val) el.textContent = val;
+        if (val) {
+            el.textContent = val;
+            srTriggerPop(el);
+        }
     });
 
     document.querySelectorAll('[data-currency-url]').forEach(el => {
@@ -363,7 +373,7 @@ function toggleCurrencySwitch(isINR) {
 }
 
 function toggleLogoAddon(checkbox) {
-    const card = checkbox.closest('.bg-slate-900, .bg-white');
+    const card = checkbox.closest('.sr-plan-card, .bg-slate-900, .bg-white');
     if(card) {
         const btn = card.querySelector('a[data-currency-url]');
         if(btn) {
@@ -382,17 +392,60 @@ function toggleLogoAddon(checkbox) {
         }
     }
 
+    const addonLabel = document.getElementById('premier_addon_label');
+    if(addonLabel) {
+        addonLabel.classList.toggle('bg-blue-50', checkbox.checked);
+        addonLabel.classList.toggle('border-blue-300', checkbox.checked);
+        addonLabel.classList.toggle('bg-slate-50', !checkbox.checked);
+        addonLabel.classList.toggle('border-slate-200', !checkbox.checked);
+    }
+
     const pdfLimitEl = document.getElementById('premier_pdf_limit');
     const wlLimitEl = document.getElementById('premier_white_label_limit');
     if(pdfLimitEl && wlLimitEl) {
         const baseLimit = parseInt(pdfLimitEl.getAttribute('data-base') || '1');
-        if(checkbox.checked) {
-            pdfLimitEl.textContent = baseLimit + 1;
-            wlLimitEl.textContent = baseLimit + 1;
-        } else {
-            pdfLimitEl.textContent = baseLimit;
-            wlLimitEl.textContent = baseLimit;
-        }
+        const nextLimit = checkbox.checked ? baseLimit + 1 : baseLimit;
+        pdfLimitEl.textContent = nextLimit;
+        wlLimitEl.textContent = nextLimit;
+        srTriggerPop(pdfLimitEl);
+        srTriggerPop(wlLimitEl);
     }
 }
+
+(function initPricingCardReveal() {
+    const grid = document.getElementById('sr_plans_grid');
+    if (!grid) return;
+
+    const cards = Array.from(grid.querySelectorAll('.sr-plan-card'));
+    if (!cards.length) return;
+
+    const revealCards = () => {
+        cards.forEach((card, index) => {
+            setTimeout(() => {
+                card.classList.add('sr-plan-visible');
+            }, index * 90);
+        });
+    };
+
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        cards.forEach(card => card.classList.add('sr-plan-visible'));
+        return;
+    }
+
+    grid.classList.add('sr-plans-animate-ready');
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                revealCards();
+                obs.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+    });
+
+    observer.observe(grid);
+})();
 </script>
