@@ -2,252 +2,232 @@
 
 <h1 class="h3 mb-4 text-truncate"><?= sprintf(l('admin_index.header'), $this->user->name) ?></h1>
 
-<div class="mb-5 row justify-content-between">
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_websites.menu') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                    <span class="p-2 bg-primary-100 rounded">
-                        <i class="fas fa-fw fa-sm fa-pager text-primary"></i>
+<div class="mb-5 row admin-kpi-grid">
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_websites.menu') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-blue">
+                        <i class="fas fa-fw fa-pager"></i>
                     </span>
-                    </div>
                 </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= url('admin/websites') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="websites">
+                <div>
+                    <a href="<?= url('admin/websites') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="websites">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
                     </a>
 
-                    <div class="mt-1 small text-muted">
-                        <span id="websites_current_month">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">
+                            <span id="websites_current_month">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </span>
+                            <?= mb_strtolower(l('global.date.this_month')) ?>
                         </span>
-                        <?= mb_strtolower(l('global.date.this_month')) ?>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_audits.menu') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                    <span class="p-2 bg-primary-100 rounded">
-                        <i class="fas fa-fw fa-sm fa-bolt text-primary"></i>
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_audits.menu') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-teal">
+                        <i class="fas fa-fw fa-bolt"></i>
                     </span>
-                    </div>
                 </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= url('admin/audits') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="audits">
+                <div>
+                    <a href="<?= url('admin/audits') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="audits">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
                     </a>
 
-                    <div class="mt-1 small text-muted">
-                        <span id="audits_current_month">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">
+                            <span id="audits_current_month">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </span>
+                            <?= mb_strtolower(l('global.date.this_month')) ?>
                         </span>
-                        <?= mb_strtolower(l('global.date.this_month')) ?>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_archived_audits.menu') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                    <span class="p-2 bg-primary-100 rounded">
-                        <i class="fas fa-fw fa-sm fa-archive text-primary"></i>
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_archived_audits.menu') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-slate">
+                        <i class="fas fa-fw fa-archive"></i>
                     </span>
-                    </div>
                 </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= url('admin/archived-audits') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="archived_audits">
+                <div>
+                    <a href="<?= url('admin/archived-audits') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="archived_audits">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
                     </a>
 
-                    <div class="mt-1 small text-muted">
-                        <span id="archived_audits_current_month">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">
+                            <span id="archived_audits_current_month">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </span>
+                            <?= mb_strtolower(l('global.date.this_month')) ?>
                         </span>
-                        <?= mb_strtolower(l('global.date.this_month')) ?>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_index.tools.total_views') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                    <span class="p-2 bg-primary-100 rounded">
-                        <i class="fas fa-fw fa-sm fa-screwdriver-wrench text-primary"></i>
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_index.tools.total_views') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-indigo">
+                        <i class="fas fa-fw fa-eye"></i>
                     </span>
-                    </div>
                 </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= url('admin/statistics/tools_views') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="tools_views">
+                <div>
+                    <a href="<?= url('admin/statistics/tools_views') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="tools_views">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
                     </a>
+
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">All-time tool views</span>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_index.tools.total_submissions') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                    <span class="p-2 bg-primary-100 rounded">
-                        <i class="fas fa-fw fa-sm fa-screwdriver-wrench text-primary"></i>
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_index.tools.total_submissions') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-amber">
+                        <i class="fas fa-fw fa-screwdriver-wrench"></i>
                     </span>
-                    </div>
                 </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= url('admin/statistics/tools') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="tools_submissions">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
-                        </span>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_users.menu') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                        <span class="p-2 bg-primary-100 rounded">
-                            <i class="fas fa-fw fa-sm fa-users text-primary"></i>
-                        </span>
-                    </div>
-                </div>
-
-                <div class="mt-2 text-break">
-                    <a href="<?= url('admin/users') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="users">
+                <div>
+                    <a href="<?= url('admin/statistics/tools') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="tools_submissions">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
                     </a>
 
-                    <div class="mt-1 small text-muted">
-                        <span id="users_current_month">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
-                        </span>
-                        <?= mb_strtolower(l('global.date.this_month')) ?>
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">All-time submissions</span>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_payments.menu') ?></small>
-                    </div>
-
-                    <div class="col-auto">
-                    <span class="p-2 bg-primary-100 rounded">
-                        <i class="fas fa-fw fa-sm fa-funnel-dollar text-primary"></i>
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_users.menu') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-blue">
+                        <i class="fas fa-fw fa-users"></i>
                     </span>
-                    </div>
                 </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= in_array(settings()->license->type, ['Extended License', 'extended']) ? url('admin/payments') : url('admin/settings/payment') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="payments">
+                <div>
+                    <a href="<?= url('admin/users') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="users">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
                     </a>
 
-                    <div class="mt-1 small text-muted">
-                        <span id="payments_current_month">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">
+                            <span id="users_current_month">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </span>
+                            <?= mb_strtolower(l('global.date.this_month')) ?>
                         </span>
-                        <?= mb_strtolower(l('global.date.this_month')) ?>
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="col-12 col-sm-6 col-xl-3 p-3 position-relative">
-        <div class="card d-flex flex-row h-100 overflow-hidden">
-            <div class="card-body">
-                <div class="row">
-                    <div class="col text-truncate">
-                        <small class="text-muted font-weight-bold"><?= l('admin_index.payments_total_amount') ?></small>
-                    </div>
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_payments.menu') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-teal">
+                        <i class="fas fa-fw fa-funnel-dollar"></i>
+                    </span>
+                </div>
 
-                    <div class="col-auto">
-                        <span class="p-2 bg-primary-100 rounded">
-                            <i class="fas fa-fw fa-sm fa-credit-card text-primary"></i>
+                <div>
+                    <a href="<?= in_array(settings()->license->type, ['Extended License', 'extended']) ? url('admin/payments') : url('admin/settings/payment') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="payments">
+                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                        </span>
+                    </a>
+
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">
+                            <span id="payments_current_month">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </span>
+                            <?= mb_strtolower(l('global.date.this_month')) ?>
                         </span>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
 
-                <div class="mt-2 text-break">
-                    <a href="<?= in_array(settings()->license->type, ['Extended License', 'extended']) ? url('admin/payments') : url('admin/settings/payment') ?>" class="stretched-link text-reset text-decoration-none">
-                        <span class="h4" id="payments_total_amount">
+    <div class="col-12 col-sm-6 col-xl-3 mb-4 position-relative">
+        <div class="card admin-kpi-card admin-kpi-card-highlight h-100">
+            <div class="card-body d-flex flex-column justify-content-between">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <span class="admin-kpi-label text-truncate"><?= l('admin_index.payments_total_amount') ?></span>
+                    <span class="admin-kpi-icon admin-kpi-icon-emerald">
+                        <i class="fas fa-fw fa-credit-card"></i>
+                    </span>
+                </div>
+
+                <div>
+                    <a href="<?= in_array(settings()->license->type, ['Extended License', 'extended']) ? url('admin/payments') : url('admin/settings/payment') ?>" class="stretched-link text-reset text-decoration-none d-inline-flex align-items-baseline">
+                        <span class="admin-kpi-value" id="payments_total_amount">
                             <span class="spinner-border spinner-border-sm" role="status"></span>
                         </span>
-                        <small><?= settings()->payment->default_currency ?></small>
+                        <small class="ml-1 font-weight-bold text-muted"><?= settings()->payment->default_currency ?></small>
                     </a>
 
-                    <div class="mt-1 small text-muted">
-                        <span id="payments_amount_current_month">
-                            <span class="spinner-border spinner-border-sm" role="status"></span>
+                    <div class="mt-2">
+                        <span class="admin-kpi-meta">
+                            <span id="payments_amount_current_month">
+                                <span class="spinner-border spinner-border-sm" role="status"></span>
+                            </span>
+                            <?= settings()->payment->default_currency ?> <?= mb_strtolower(l('global.date.this_month')) ?>
                         </span>
-                        <?= settings()->payment->default_currency ?> <?= mb_strtolower(l('global.date.this_month')) ?>
                     </div>
                 </div>
             </div>
