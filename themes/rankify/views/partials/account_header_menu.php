@@ -1,7 +1,7 @@
 <?php defined('ALTUMCODE') || die() ?>
 
 <div class="mb-6 font-sans">
-    <div class="lg:hidden">
+    <div class="sm:hidden">
         <select name="account_header_menu" class="w-full px-4 py-2.5 bg-white border border-slate-200 rounded-xl text-slate-900 text-xs font-bold focus:outline-none focus:border-blue-600 shadow-xs">
             <option value="<?= url('account') ?>" <?= \Altum\Router::$controller_key == 'account' ? 'selected="selected"' : null ?>><?= l('account.menu') ?></option>
             <option value="<?= url('account-preferences') ?>" <?= \Altum\Router::$controller_key == 'account-preferences' ? 'selected="selected"' : null ?>><?= l('account_preferences.menu') ?></option>
@@ -19,7 +19,7 @@
         </select>
     </div>
 
-    <div class="hidden lg:flex items-center gap-1.5 p-1 bg-slate-100/90 border border-slate-200/80 rounded-xl shadow-xs overflow-x-auto">
+    <div class="hidden sm:flex items-center gap-1.5 p-1.5 bg-slate-100/90 border border-slate-200/80 rounded-2xl shadow-xs overflow-x-auto">
         <a href="<?= url('account') ?>" class="px-3.5 py-2 rounded-lg font-bold text-xs transition-all text-decoration-none inline-flex items-center gap-2 shrink-0 <?= \Altum\Router::$controller_key == 'account' ? 'bg-white text-slate-900 shadow-xs border border-slate-200/60' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60' ?>">
             <i class="fas fa-user-cog text-xs <?= \Altum\Router::$controller_key == 'account' ? 'text-blue-600' : 'text-slate-400' ?>"></i> <?= l('account.menu') ?>
         </a>

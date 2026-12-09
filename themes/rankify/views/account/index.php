@@ -57,8 +57,8 @@
                 <?php if(\Altum\Plugin::is_active('affiliate') && settings()->affiliate->is_enabled): ?>
                     <div class="space-y-1.5">
                         <label for="referral_key" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><i class="fas fa-wallet text-slate-400 mr-1"></i> <?= l('account.settings.referral_key') ?></label>
-                        <div class="flex rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-                            <span class="px-3.5 py-2.5 bg-slate-100 border-r border-slate-200 text-xs text-slate-500 font-semibold select-none"><?= remove_url_protocol_from_url(SITE_URL) . '?ref=' ?></span>
+                        <div class="flex flex-col sm:flex-row rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                            <span class="px-3.5 py-2.5 bg-slate-100 border-b sm:border-b-0 sm:border-r border-slate-200 text-xs text-slate-500 font-semibold select-none truncate"><?= remove_url_protocol_from_url(SITE_URL) . '?ref=' ?></span>
                             <input type="text" id="referral_key" name="referral_key" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-900 text-sm focus:outline-none focus:bg-white transition-all font-medium border-0" value="<?= $this->user->referral_key ?>" maxlength="32" />
                         </div>
                         <?= \Altum\Alerts::output_field_error('referral_key') ?>
@@ -254,7 +254,7 @@
         </div>
 
         <div class="flex justify-end">
-            <button type="submit" name="submit" class="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer border-0 inline-flex items-center gap-2">
+            <button type="submit" name="submit" class="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer border-0 inline-flex items-center justify-center gap-2">
                 <i class="fas fa-check text-[11px]"></i>
                 <span><?= l('global.update') ?></span>
             </button>

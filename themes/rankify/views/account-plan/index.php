@@ -55,12 +55,12 @@
                             <p class="text-slate-500"><?= sprintf(l('account_plan.upgrade.subheader'), '<strong class="text-primary">' . $data->suggested_plan->name . '</strong>') ?></p>
 
                             <?php if($data->suggested_plan_code): ?>
-                                <a href="<?= url('pay/' . $data->suggested_plan->plan_id . '?code=' . $data->suggested_plan_code->code) ?>" class="btn btn-block btn-primary rounded-2x my-4">
-                                    <?= sprintf(l('account_plan.upgrade.discount_button'), $data->suggested_plan_code->discount . '%') ?> <i class="fas fa-fw fa-sm fa-arrow-right"></i>
+                                <a href="<?= url('pay/' . $data->suggested_plan->plan_id . '?code=' . $data->suggested_plan_code->code) ?>" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all cursor-pointer mt-4 inline-flex items-center justify-center gap-2 text-decoration-none">
+                                    <span><?= sprintf(l('account_plan.upgrade.discount_button'), $data->suggested_plan_code->discount . '%') ?></span> <i class="fas fa-fw fa-sm fa-arrow-right"></i>
                                 </a>
                             <?php else: ?>
-                                <a href="<?= url('pay/' . $data->suggested_plan->plan_id) ?>" class="btn btn-block btn-primary rounded-2x my-4">
-                                    <?= l('plans.choose') ?> <i class="fas fa-fw fa-sm fa-arrow-right"></i>
+                                <a href="<?= url('pay/' . $data->suggested_plan->plan_id) ?>" class="w-full py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all cursor-pointer mt-4 inline-flex items-center justify-center gap-2 text-decoration-none">
+                                    <span><?= l('plans.choose') ?></span> <i class="fas fa-fw fa-sm fa-arrow-right"></i>
                                 </a>
                             <?php endif ?>
 
@@ -74,12 +74,12 @@
     </div>
 
     <?php if($this->user->plan_id != 'free' && $this->user->payment_subscription_id): ?>
-        <div class="card mt-5">
+        <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs mt-5">
             <div class="space-y-4">
-                <h2 class="h5"><?= l('account_plan.cancel.header') ?></h2>
-                <p class="text-slate-500"><?= l('account_plan.cancel.subheader') ?></p>
+                <h2 class="text-lg font-extrabold text-slate-900 tracking-tight m-0"><?= l('account_plan.cancel.header') ?></h2>
+                <p class="text-xs text-slate-500 m-0"><?= l('account_plan.cancel.subheader') ?></p>
 
-                <a href="<?= url('account-plan/cancel_subscription' . \Altum\Csrf::get_url_query()) ?>" class="w-full py-3.5 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer mt-4 block text-center" onclick='return confirm(<?= json_encode(l('account_plan.cancel.confirm_message')) ?>)'><?= l('account_plan.cancel.cancel') ?></a>
+                <a href="<?= url('account-plan/cancel_subscription' . \Altum\Csrf::get_url_query()) ?>" class="w-full py-3.5 rounded-xl bg-slate-50 text-slate-700 border border-slate-200 hover:bg-slate-100 font-bold text-sm transition-all cursor-pointer mt-4 block text-center text-decoration-none" onclick='return confirm(<?= json_encode(l('account_plan.cancel.confirm_message')) ?>)'><?= l('account_plan.cancel.cancel') ?></a>
             </div>
         </div>
     <?php endif ?>

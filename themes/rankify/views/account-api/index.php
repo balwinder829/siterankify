@@ -1,225 +1,148 @@
 <?php defined('ALTUMCODE') || die() ?>
 
-<div class="container">
+<div class="max-w-4xl mx-auto space-y-6 font-sans">
     <?= \Altum\Alerts::output_alerts() ?>
 
     <?= $this->views['account_header_menu'] ?>
 
-    <div class="row mb-3">
-        <div class="col-12 col-lg d-flex align-items-center mb-3 mb-lg-0 text-truncate">
-            <h1 class="h4 m-0 text-truncate"><?= l('account_api.header') ?></h1>
-
-            <div class="ml-2">
-                <span data-toggle="tooltip" title="<?= l('account_api.subheader') ?>">
-                    <i class="fas fa-fw fa-info-circle text-muted"></i>
-                </span>
-            </div>
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-white p-6 rounded-3xl border border-slate-200/80 shadow-xs">
+        <div class="flex items-center gap-2">
+            <h1 class="text-xl font-extrabold text-slate-900 tracking-tight m-0"><?= l('account_api.header') ?></h1>
+            <span data-toggle="tooltip" title="<?= l('account_api.subheader') ?>">
+                <i class="fas fa-fw fa-info-circle text-slate-400 text-xs"></i>
+            </span>
         </div>
 
-        <div class="col-12 col-lg-auto d-flex flex-wrap gap-3 d-print-none">
-            <a href="<?= url('api-documentation') ?>" class="btn btn-primary"><i class="fas fa-fw fa-book fa-sm mr-1"></i> <?= l('api_documentation.menu') ?></a>
+        <div class="w-full sm:w-auto flex justify-end d-print-none">
+            <a href="<?= url('api-documentation') ?>" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all inline-flex items-center justify-center gap-2 text-decoration-none">
+                <i class="fas fa-fw fa-book text-xs"></i>
+                <span><?= l('api_documentation.menu') ?></span>
+            </a>
         </div>
     </div>
 
-    <div class="card">
-        <div class="card-body">
+    <div class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+        <div>
 
-            <form action="" method="post" role="form">
+            <form action="" method="post" role="form" class="space-y-4">
                 <input type="hidden" name="token" value="<?= \Altum\Csrf::get() ?>" />
 
                 <div <?= $this->user->plan_settings->api_is_enabled ? null : get_plan_feature_disabled_info() ?>>
-                    <div class="form-group <?= $this->user->plan_settings->api_is_enabled ? null : 'container-disabled' ?>">
-                        <label for="api_key"><i class="fas fa-fw fa-sm fa-code text-muted mr-1"></i> <?= l('account_api.api_key') ?></label>
-                        <div class="input-group">
+                    <div class="space-y-1.5 <?= $this->user->plan_settings->api_is_enabled ? null : 'opacity-60 pointer-events-none' ?>">
+                        <label for="api_key" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><i class="fas fa-fw fa-sm fa-code text-slate-400 mr-1"></i> <?= l('account_api.api_key') ?></label>
+                        <div class="flex rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
                             <?php
                             //ALTUMCODE:DEMO if(DEMO) if($this->user->user_id == 1) $this->user->api_key = 'hidden on demo';
                             ?>
-                            
-                            <input type="text" id="api_key" name="api_key" value="<?= $this->user->api_key ?>" class="form-control" onclick="this.select();" readonly="readonly" />
-                            <div class="input-group-append">
-                                <button
-                                        id="url_copy"
-                                        type="button"
-                                        class="btn btn-light border border-left-0"
-                                        data-toggle="tooltip"
-                                        title="<?= l('global.clipboard_copy') ?>"
-                                        aria-label="<?= l('global.clipboard_copy') ?>"
-                                        data-copy="<?= l('global.clipboard_copy') ?>"
-                                        data-copied="<?= l('global.clipboard_copied') ?>"
-                                        data-clipboard-text="<?= $this->user->api_key ?>"
-                                >
-                                    <i class="fas fa-fw fa-sm fa-copy"></i>
-                                </button>
-                            </div>
+
+                            <input type="text" id="api_key" name="api_key" value="<?= $this->user->api_key ?>" class="w-full px-3.5 py-2.5 bg-slate-50 text-slate-900 text-sm font-mono focus:outline-none border-0" onclick="this.select();" readonly="readonly" />
+                            <button
+                                    id="url_copy"
+                                    type="button"
+                                    class="px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border-l border-slate-200 transition-colors cursor-pointer shrink-0"
+                                    data-toggle="tooltip"
+                                    title="<?= l('global.clipboard_copy') ?>"
+                                    aria-label="<?= l('global.clipboard_copy') ?>"
+                                    data-copy="<?= l('global.clipboard_copy') ?>"
+                                    data-copied="<?= l('global.clipboard_copied') ?>"
+                                    data-clipboard-text="<?= $this->user->api_key ?>"
+                            >
+                                <i class="fas fa-fw fa-sm fa-copy"></i>
+                            </button>
                         </div>
                     </div>
                 </div>
 
-                <button type="submit" name="submit" class="btn btn-block btn-outline-secondary" <?= $this->user->plan_settings->api_is_enabled ? null : get_plan_feature_disabled_info() ?>><?= l('account_api.button') ?></button>
+                <button type="submit" name="submit" class="w-full py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 font-bold text-xs transition-all cursor-pointer" <?= $this->user->plan_settings->api_is_enabled ? null : get_plan_feature_disabled_info() ?>><?= l('account_api.button') ?></button>
             </form>
 
         </div>
     </div>
 
-    <div class="row mt-5">
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/user') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-user text-primary-600"></i>
-                    </a>
-                </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <a href="<?= url('api-documentation/user') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+            <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i class="fas fa-fw fa-user"></i>
+            </span>
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('api_documentation.user') ?></span>
+        </a>
 
-                <div class="card-body d-flex align-items-center">
-                    <?= l('api_documentation.user') ?>
-                </div>
-            </div>
-        </div>
+        <a href="<?= url('api-documentation/websites') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+            <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i class="fas fa-fw fa-pager"></i>
+            </span>
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('websites.title') ?></span>
+        </a>
 
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/websites') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-pager text-primary-600"></i>
-                    </a>
-                </div>
+        <a href="<?= url('api-documentation/audits') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+            <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i class="fas fa-fw fa-bolt"></i>
+            </span>
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('audits.title') ?></span>
+        </a>
 
-                <div class="card-body d-flex align-items-center">
-                    <?= l('websites.title') ?>
-                </div>
-            </div>
-        </div>
+        <a href="<?= url('api-documentation/archived-audits') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+            <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i class="fas fa-fw fa-archive"></i>
+            </span>
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('archived_audits.title') ?></span>
+        </a>
 
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/audits') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-bolt text-primary-600"></i>
-                    </a>
-                </div>
-
-                <div class="card-body d-flex align-items-center">
-                    <?= l('audits.title') ?>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/archived-audits') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-archive text-primary-600"></i>
-                    </a>
-                </div>
-
-                <div class="card-body d-flex align-items-center">
-                    <?= l('archived_audits.title') ?>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/notification-handlers') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-bell text-primary-600"></i>
-                    </a>
-                </div>
-
-                <div class="card-body d-flex align-items-center">
-                    <?= l('api_documentation.notification_handlers') ?>
-                </div>
-            </div>
-        </div>
+        <a href="<?= url('api-documentation/notification-handlers') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+            <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i class="fas fa-fw fa-bell"></i>
+            </span>
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('api_documentation.notification_handlers') ?></span>
+        </a>
 
         <?php if(settings()->audits->domains_is_enabled): ?>
-            <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-                <div class="card d-flex flex-row h-100 overflow-hidden">
-                    <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                        <a href="<?= url('api-documentation/domains') ?>" class="stretched-link">
-                            <i class="fas fa-fw fa-globe text-primary-600"></i>
-                        </a>
-                    </div>
-
-                    <div class="card-body">
-                        <?= l('domains.title') ?>
-                    </div>
-                </div>
-            </div>
+            <a href="<?= url('api-documentation/domains') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+                <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fas fa-fw fa-globe"></i>
+                </span>
+                <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('domains.title') ?></span>
+            </a>
         <?php endif ?>
 
         <?php if(\Altum\Plugin::is_active('teams')): ?>
-            <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-                <div class="card d-flex flex-row h-100 overflow-hidden">
-                    <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                        <a href="<?= url('api-documentation/teams') ?>" class="stretched-link">
-                            <i class="fas fa-fw fa-user-cog text-primary-600"></i>
-                        </a>
-                    </div>
+            <a href="<?= url('api-documentation/teams') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+                <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fas fa-fw fa-user-cog"></i>
+                </span>
+                <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('teams.title') ?></span>
+            </a>
 
-                    <div class="card-body">
-                        <?= l('teams.title') ?>
-                    </div>
-                </div>
-            </div>
+            <a href="<?= url('api-documentation/team-members') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+                <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fas fa-fw fa-users-cog"></i>
+                </span>
+                <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('api_documentation.team_members') ?></span>
+            </a>
 
-            <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-                <div class="card d-flex flex-row h-100 overflow-hidden">
-                    <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                        <a href="<?= url('api-documentation/team-members') ?>" class="stretched-link">
-                            <i class="fas fa-fw fa-users-cog text-primary-600"></i>
-                        </a>
-                    </div>
-
-                    <div class="card-body">
-                        <?= l('api_documentation.team_members') ?>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-                <div class="card d-flex flex-row h-100 overflow-hidden">
-                    <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                        <a href="<?= url('api-documentation/teams-member') ?>" class="stretched-link">
-                            <i class="fas fa-fw fa-user-tag text-primary-600"></i>
-                        </a>
-                    </div>
-
-                    <div class="card-body">
-                        <?= l('api_documentation.teams_member') ?>
-                    </div>
-                </div>
-            </div>
+            <a href="<?= url('api-documentation/teams-member') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+                <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fas fa-fw fa-user-tag"></i>
+                </span>
+                <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('api_documentation.teams_member') ?></span>
+            </a>
         <?php endif ?>
 
         <?php if(settings()->payment->is_enabled): ?>
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/payments') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-credit-card text-primary-600"></i>
-                    </a>
-                </div>
-
-                <div class="card-body d-flex align-items-center">
-                    <?= l('account_payments.title') ?>
-                </div>
-            </div>
-        </div>
+            <a href="<?= url('api-documentation/payments') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+                <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <i class="fas fa-fw fa-credit-card"></i>
+                </span>
+                <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('account_payments.title') ?></span>
+            </a>
         <?php endif ?>
 
-        <div class="col-12 col-sm-6 col-xl-4 p-3 position-relative">
-            <div class="card d-flex flex-row h-100 overflow-hidden">
-                <div class="border-right border-gray-100 px-3 d-flex flex-column justify-content-center">
-                    <a href="<?= url('api-documentation/users-logs') ?>" class="stretched-link">
-                        <i class="fas fa-fw fa-scroll text-primary-600"></i>
-                    </a>
-                </div>
-
-                <div class="card-body d-flex align-items-center">
-                    <?= l('account_logs.title') ?>
-                </div>
-            </div>
+        <a href="<?= url('api-documentation/users-logs') ?>" class="group bg-white rounded-2xl border border-slate-200/80 p-4 shadow-xs hover:border-blue-300 hover:shadow-md transition-all flex items-center gap-3.5 text-decoration-none">
+            <span class="h-10 w-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                <i class="fas fa-fw fa-scroll"></i>
+            </span>
+            <span class="text-sm font-bold text-slate-900 group-hover:text-blue-600 transition-colors"><?= l('account_logs.title') ?></span>
+        </a>
+    </div>
         </div>
     </div>
 </div>

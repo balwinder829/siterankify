@@ -120,7 +120,7 @@
     </div>
 
     <?php if (!empty($data->payments)): ?>
-        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-x-auto">
+        <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm overflow-x-auto table-custom-container">
             <table class="sr-table">
                 <thead>
                 <tr>
@@ -164,8 +164,8 @@
                             <div class="d-flex justify-content-end">
                                 <?php if($row->status): ?>
                                     <?php if(settings()->payment->invoice_is_enabled): ?>
-                                        <a href="<?= url('invoice/' . $row->id) ?>" class="btn btn-sm btn-primary" target="_blank">
-                                            <i class="fas fa-fw fa-sm fa-file-invoice"></i> <?= l('account_payments.invoice') ?>
+                                        <a href="<?= url('invoice/' . $row->id) ?>" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition-all text-decoration-none" target="_blank">
+                                            <i class="fas fa-fw fa-sm fa-file-invoice"></i> <span><?= l('account_payments.invoice') ?></span>
                                         </a>
                                     <?php else: ?>
                                         <span class="sr-badge sr-badge-success"><?= l('account_payments.status_approved') ?></span>

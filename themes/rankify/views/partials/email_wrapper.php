@@ -6,13 +6,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <title><?= settings()->main->title ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Raleway:wght@500;600;700&display=swap" rel="stylesheet" />
     <style>
         body {
             background-color: #f8fafc;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
             font-size: 15px;
-            line-height: 1.6;
+            line-height: 1.65;
             color: #1e3a58;
             margin: 0;
             padding: 0;
@@ -28,7 +31,7 @@
         }
 
         table td {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             font-size: 15px;
             vertical-align: top;
             color: #1e3a58;
@@ -40,84 +43,17 @@
             max-width: 100%;
         }
 
-        .body {
-            background-color: #f8fafc;
-            width: 100%;
-            direction: <?= l('direction', $data->language) ?>;
-        }
-
-        .container {
-            display: block;
-            margin: 0 auto !important;
-            max-width: 600px;
-            padding: 28px 16px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .content {
-            box-sizing: border-box;
-            display: block;
-            margin: 0 auto;
-            max-width: 600px;
-            width: 100%;
-        }
-
-        .header {
-            padding: 0 0 20px 0;
-            text-align: center;
-        }
-
-        .header a {
-            text-decoration: none;
-            display: inline-block;
-        }
-
-        .logo {
-            height: 36px;
-            max-height: 36px;
-            width: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .brand-fallback {
-            margin: 0;
-            font-size: 22px;
-            font-weight: 800;
-            color: #0b2239;
-            letter-spacing: -0.02em;
-        }
-
-        .main {
-            background: #ffffff;
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid #1084cd;
-            border-radius: <?= settings()->smtp->main_container_border_radius ?? '12' ?>px;
-            width: 100%;
-            overflow: hidden;
-            box-shadow: 0 4px 16px rgba(11, 34, 57, 0.05);
-        }
-
-        .wrapper {
-            box-sizing: border-box;
-            padding: 32px 30px;
-        }
-
-        .content-block {
-            padding-bottom: 8px;
-            padding-top: 8px;
-        }
-
         h1, h2, h3, h4 {
+            font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: #0b2239;
             font-weight: 700;
             line-height: 1.3;
             margin: 0 0 14px 0;
-            letter-spacing: -0.01em;
+            letter-spacing: -0.02em;
         }
 
         p, ul, ol {
+            font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 15px;
             line-height: 1.65;
             color: #1e3a58;
@@ -131,6 +67,21 @@
         a {
             color: #1084cd;
             text-decoration: underline;
+            font-weight: 600;
+        }
+
+        code, pre, .otp-code {
+            display: inline-block;
+            background-color: #f0f9ff;
+            border: 1px solid #bae6fd;
+            border-radius: 8px;
+            color: #0b2239;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            padding: 8px 14px;
+            margin: 4px 0;
         }
 
         hr {
@@ -155,18 +106,19 @@
 
         .btn table td {
             background-color: #1084cd;
-            border-radius: 8px;
+            border-radius: 10px;
             text-align: center;
         }
 
         .btn a {
             background-color: #1084cd;
             border: solid 1px #1084cd;
-            border-radius: 8px;
+            border-radius: 10px;
             box-sizing: border-box;
             color: #ffffff !important;
             cursor: pointer;
             display: inline-block;
+            font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             font-size: 14px;
             font-weight: 700;
             margin: 0;
@@ -194,13 +146,6 @@
         .note-box a {
             color: #1084cd;
             font-weight: 600;
-        }
-
-        .footer {
-            clear: both;
-            margin-top: 20px;
-            text-align: center;
-            width: 100%;
         }
 
         .footer td,
@@ -236,51 +181,51 @@
         }
     </style>
 </head>
-<body>
-<table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
+<body style="background-color: #f8fafc; margin: 0; padding: 0; font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; color: #1e3a58;">
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body" style="background-color: #f8fafc; width: 100%; direction: <?= l('direction', $data->language) ?>;">
     <tr>
-        <td class="container">
-            <div class="content">
+        <td class="container" align="center" style="padding: 28px 16px;">
+            <div class="content" style="max-width: 600px; width: 100%; margin: 0 auto; text-align: left;">
 
-                <div class="header align-center">
-                    <a href="<?= url() ?>">
+                <div class="header align-center" style="padding: 0 0 20px 0; text-align: center;">
+                    <a href="<?= url() ?>" style="text-decoration: none; display: inline-block;">
                         <?php if(!empty(settings()->main->logo_email)): ?>
-                            <img src="<?= \Altum\Uploads::get_full_url('logo_email') . settings()->main->logo_email ?>" class="logo" alt="<?= settings()->main->title ?>" />
+                            <img src="<?= \Altum\Uploads::get_full_url('logo_email') . settings()->main->logo_email ?>" class="logo" alt="<?= settings()->main->title ?>" style="height: 36px; max-height: 36px; width: auto; display: block; margin: 0 auto;" />
                         <?php else: ?>
-                            <img src="<?= ASSETS_FULL_URL . 'images/logo.png' ?>" class="logo" alt="<?= settings()->main->title ?>" />
+                            <img src="<?= ASSETS_FULL_URL . 'images/logo.png' ?>" class="logo" alt="<?= settings()->main->title ?>" style="height: 36px; max-height: 36px; width: auto; display: block; margin: 0 auto;" />
                         <?php endif ?>
                     </a>
                 </div>
 
                 <!-- START CENTERED WHITE CONTAINER -->
-                <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #1084cd; border-radius: <?= settings()->smtp->main_container_border_radius ?? '12' ?>px; width: 100%; overflow: hidden; box-shadow: 0 4px 16px rgba(11, 34, 57, 0.05);">
                     <tr>
-                        <td class="wrapper"<?= ($data->capitalize ?? false) ? ' style="text-transform: uppercase;"' : '' ?>>
-                            <table role="presentation" border="0" cellpadding="0" cellspacing="0">
+                        <td class="wrapper" style="padding: 32px 30px; font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.65; color: #1e3a58;<?= ($data->capitalize ?? false) ? ' text-transform: uppercase;' : '' ?>">
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
                                 <tr>
-                                    <td>
+                                    <td style="font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.65; color: #1e3a58;">
                                         <?= $data->content ?>
                                     </td>
                                 </tr>
                             </table>
 
                             <?php if($data->is_broadcast && !$data->is_system_email): ?>
-                                <hr />
+                                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;" />
                                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
-                                        <td class="note-box">
-                                            <?= sprintf(l('global.emails.is_broadcast', $data->language), '<a href="' . url('account') . '">', '</a>') ?>
+                                        <td class="note-box" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; font-size: 12px; line-height: 1.5; color: #537596; text-align: center;">
+                                            <?= sprintf(l('global.emails.is_broadcast', $data->language), '<a href="' . url('account') . '" style="color: #1084cd; font-weight: 600;">', '</a>') ?>
                                         </td>
                                     </tr>
                                 </table>
                             <?php endif ?>
 
                             <?php if($data->anti_phishing_code): ?>
-                                <hr />
+                                <hr style="border: 0; border-top: 1px solid #e2e8f0; margin: 22px 0;" />
                                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
-                                        <td class="note-box">
-                                            <?= sprintf(l('global.emails.anti_phishing_code', $data->language), '<strong>' . $data->anti_phishing_code . '</strong>') ?>
+                                        <td class="note-box" style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px 16px; font-size: 12px; line-height: 1.5; color: #537596; text-align: center;">
+                                            <?= sprintf(l('global.emails.anti_phishing_code', $data->language), '<strong style="color: #0b2239;">' . $data->anti_phishing_code . '</strong>') ?>
                                         </td>
                                     </tr>
                                 </table>
@@ -290,9 +235,9 @@
                 </table>
 
                 <!-- START FOOTER -->
-                <div class="footer">
-                    <p class="content-block powered-by mb0">
-                        <?= sprintf(l('global.emails.copyright', $data->language), date('Y'), '<a href="' . url() . '">' . settings()->main->title . '</a>' . ' &bull; ' . rtrim(remove_url_protocol_from_url(SITE_URL), '/')) ?>
+                <div class="footer" style="margin-top: 20px; text-align: center; width: 100%;">
+                    <p class="content-block powered-by mb0" style="color: #537596; font-size: 12px; line-height: 1.5; text-align: center; margin: 0;">
+                        <?= sprintf(l('global.emails.copyright', $data->language), date('Y'), '<a href="' . url() . '" style="color: #0b2239; font-weight: 700; text-decoration: none;">' . settings()->main->title . '</a>' . ' &bull; ' . rtrim(remove_url_protocol_from_url(SITE_URL), '/')) ?>
                     </p>
                 </div>
                 <!-- END FOOTER -->
@@ -313,8 +258,8 @@
 
                 <!-- COMPANY -->
                 <?php if(settings()->smtp->company_details): ?>
-                    <div class="footer" style="margin-top: 6px;">
-                        <p class="content-block" style="text-align: center; margin: 0;"><?= nl2br(settings()->smtp->company_details) ?></p>
+                    <div class="footer" style="margin-top: 6px; text-align: center;">
+                        <p class="content-block" style="color: #537596; font-size: 12px; line-height: 1.5; text-align: center; margin: 0;"><?= nl2br(settings()->smtp->company_details) ?></p>
                     </div>
                 <?php endif ?>
                 <!-- END COMPANY -->
