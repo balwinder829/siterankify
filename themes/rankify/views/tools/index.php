@@ -27,7 +27,7 @@ if(isset($data->tools)) {
 $total_available_tools = count($tools_list) + 1;
 ?>
 
-<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 font-sans space-y-5">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 font-sans space-y-5">
     <?= \Altum\Alerts::output_alerts() ?>
 
     <!-- Page Header -->

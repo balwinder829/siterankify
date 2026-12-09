@@ -583,14 +583,14 @@ textarea:focus,
 /* ============================================================
    CLEAN COMPACT SPACING & OVERFLOW CONTROL
    ============================================================ */
-/* General vertical sections across all pages */
-section:not(.hero-main-section) {
+/* General vertical sections across all pages (exclude app/admin layout shells) */
+section:not(.hero-main-section):not(.app-content):not(.admin-content):not(.admin-sidebar) {
   padding-top: 3.25rem;
   padding-bottom: 3.5rem;
 }
 
 @media (min-width: 640px) {
-  section:not(.hero-main-section) {
+  section:not(.hero-main-section):not(.app-content):not(.admin-content):not(.admin-sidebar) {
     padding-top: 4.75rem;
     padding-bottom: 5rem;
   }

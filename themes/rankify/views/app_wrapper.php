@@ -160,7 +160,7 @@
                     </a>
                 </div>
 
-                <div class="py-4 sm:py-6 px-3 sm:px-4 lg:px-6 flex-1">
+                <div class="py-3 sm:py-4 px-3 sm:px-4 lg:px-6 flex-1">
                     <?php require THEME_PATH . 'views/partials/ads_header.php' ?>
 
                     <main class="altum-animate altum-animate-fill-none altum-animate-fade-in">

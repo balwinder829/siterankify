@@ -3,23 +3,17 @@
 <!doctype html>
 <html lang="<?= \Altum\Language::$active_languages[$data->language] ?>" dir="<?= l('direction', $data->language) ?>">
 <head>
-    <meta name="viewport" content="width=device-width" />
-    <meta charset="UTF-8">
-    <title></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title><?= settings()->main->title ?></title>
     <style>
-        img {
-            border: none;
-            -ms-interpolation-mode: bicubic;
-            max-width: 100%;
-            margin-bottom: 15px;
-        }
-
         body {
-            background-color: #fff;
-            font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans","Liberation Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji";
+            background-color: #f8fafc;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
             -webkit-font-smoothing: antialiased;
-            font-size: 16px;
-            line-height: 1.3;
+            font-size: 15px;
+            line-height: 1.6;
+            color: #1e3a58;
             margin: 0;
             padding: 0;
             -ms-text-size-adjust: 100%;
@@ -34,140 +28,125 @@
         }
 
         table td {
-            font-size: 16px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            font-size: 15px;
             vertical-align: top;
+            color: #1e3a58;
+        }
+
+        img {
+            border: none;
+            -ms-interpolation-mode: bicubic;
+            max-width: 100%;
         }
 
         .body {
-            background-color: #fff;
+            background-color: #f8fafc;
             width: 100%;
             direction: <?= l('direction', $data->language) ?>;
         }
 
-        /* Set a max-width, and make it display as block so it will automatically stretch to that width, but will also shrink down on a phone or something */
         .container {
             display: block;
             margin: 0 auto !important;
-            /* makes it centered */
-            max-width: 620px;
-            padding: 10px;
-            width: 620px;
+            max-width: 600px;
+            padding: 28px 16px;
+            width: 100%;
+            box-sizing: border-box;
         }
 
-        /* This should also be a block element, so that it will fill 100% of the .container */
         .content {
             box-sizing: border-box;
             display: block;
             margin: 0 auto;
-            max-width: 620px;
-            padding: 10px;
+            max-width: 600px;
+            width: 100%;
         }
 
-        /* -------------------------------------
-            HEADER, FOOTER, MAIN
-        ------------------------------------- */
+        .header {
+            padding: 0 0 20px 0;
+            text-align: center;
+        }
 
         .header a {
             text-decoration: none;
+            display: inline-block;
         }
 
         .logo {
-            height: 40px;
-            max-height: 40px;
+            height: 36px;
+            max-height: 36px;
             width: auto;
-            margin-bottom: 20px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .brand-fallback {
+            margin: 0;
+            font-size: 22px;
+            font-weight: 800;
+            color: #0b2239;
+            letter-spacing: -0.02em;
         }
 
         .main {
-            background: #f7f7f7;
-            border-radius: <?= settings()->smtp->main_container_border_radius ?? '10' ?>px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #1084cd;
+            border-radius: <?= settings()->smtp->main_container_border_radius ?? '12' ?>px;
             width: 100%;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(11, 34, 57, 0.05);
         }
 
         .wrapper {
             box-sizing: border-box;
-            padding: 30px;
+            padding: 32px 30px;
         }
 
         .content-block {
-            padding-bottom: 10px;
-            padding-top: 10px;
+            padding-bottom: 8px;
+            padding-top: 8px;
         }
 
-        .footer {
-            clear: both;
-            margin-top: 10px;
-            text-align: center;
-            width: 100%;
-        }
-        .footer td,
-        .footer p,
-        .footer span,
-        .footer a {
-            color: #6f6f6f;
-            font-size: 12px;
-            text-align: center;
-        }
-
-        /* -------------------------------------
-            TYPOGRAPHY
-        ------------------------------------- */
-        h1,
-        h2,
-        h3,
-        h4 {
-            color: #000000;
-
-            font-weight: 500;
+        h1, h2, h3, h4 {
+            color: #0b2239;
+            font-weight: 700;
             line-height: 1.3;
-            margin: 0;
-            margin-bottom: 17.5px;
+            margin: 0 0 14px 0;
+            letter-spacing: -0.01em;
         }
 
-        h1 {
-            font-size: 30px;
+        p, ul, ol {
+            font-size: 15px;
+            line-height: 1.65;
+            color: #1e3a58;
+            margin: 0 0 14px 0;
         }
 
-        p,
-        ul,
-        ol {
-
-            font-size: 16px;
-            font-weight: normal;
-            margin: 0;
-            margin-bottom: 15px;
-        }
-        p li,
-        ul li,
-        ol li {
-            list-style-position: inside;
-            margin-left: 5px;
+        ul, ol {
+            padding-left: 20px;
         }
 
         a {
-            color: <?= settings()->smtp->button_background_color ?? '#15c' ?>;
+            color: #1084cd;
             text-decoration: underline;
         }
 
-        a.cta {
-            color: <?= settings()->smtp->button_text_color ?? '#ffffff' ?>;
-            background-color: <?= settings()->smtp->button_background_color ?? '#1b1b1b' ?>;
-            padding: 10px 14px;
-            text-decoration: none;
-            border-radius: <?= settings()->smtp->button_border_radius ?? '10' ?>px;
-            font-weight: 600;
+        hr {
+            border: 0;
+            border-top: 1px solid #e2e8f0;
+            margin: 22px 0;
         }
 
-        /* -------------------------------------
-            BUTTONS
-        ------------------------------------- */
         .btn {
             box-sizing: border-box;
             width: 100%;
+            margin: 18px 0;
         }
 
         .btn > tbody > tr > td {
-            padding-bottom: 15px;
+            padding-bottom: 8px;
         }
 
         .btn table {
@@ -175,93 +154,91 @@
         }
 
         .btn table td {
-            background-color: #ffffff;
-            border-radius: 5px;
+            background-color: #1084cd;
+            border-radius: 8px;
             text-align: center;
         }
 
         .btn a {
-            color: <?= settings()->smtp->button_text_color ?? '#ffffff' ?>;
-            background-color: <?= settings()->smtp->button_background_color ?? '#1b1b1b' ?>;
-            border-radius: <?= settings()->smtp->button_border_radius ?? '10' ?>px;
-            border: 0;
+            background-color: #1084cd;
+            border: solid 1px #1084cd;
+            border-radius: 8px;
             box-sizing: border-box;
+            color: #ffffff !important;
             cursor: pointer;
             display: inline-block;
-            font-size: 16px;
-            font-weight: bold;
-            margin: 0;
-            padding: 10px 16px;
-            text-decoration: none;
-        }
-
-        @media only screen and (max-width: 640px) {
-            .wrapper {
-                padding: 20px !important;
-            }
-            .content {
-                padding: 7.5px !important;
-            }
-            .container {
-                padding: 0 !important;
-                width: 100% !important;
-            }
-            .btn table {
-                max-width: 100% !important;
-                width: 100% !important;
-            }
-            .btn a {
-                font-size: 16px !important;
-                max-width: 100% !important;
-                width: 100% !important;
-            }
-        }
-
-        .note {
             font-size: 14px;
-            color: #6f6f6f;
+            font-weight: 700;
+            margin: 0;
+            padding: 12px 24px;
+            text-decoration: none !important;
         }
 
-        .align-center {
+        .btn-primary table td,
+        .btn-primary a {
+            background-color: #1084cd !important;
+            border-color: #1084cd !important;
+        }
+
+        .note-box {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #537596;
             text-align: center;
         }
 
-        .align-right {
-            text-align: right;
+        .note-box a {
+            color: #1084cd;
+            font-weight: 600;
         }
 
-        .align-left {
-            text-align: left;
+        .footer {
+            clear: both;
+            margin-top: 20px;
+            text-align: center;
+            width: 100%;
         }
 
-        .mt0 {
-            margin-top: 0;
-        }
-
-        .mb0 {
-            margin-bottom: 0;
+        .footer td,
+        .footer p,
+        .footer span,
+        .footer a {
+            color: #537596;
+            font-size: 12px;
+            line-height: 1.5;
+            text-align: center;
         }
 
         .powered-by a {
-            font-weight: bold;
+            color: #0b2239;
+            font-weight: 700;
             text-decoration: none;
         }
 
-        hr {
-            border: 0;
-            border-bottom: 1px solid transparent;
-            margin: 10px 0;
-        }
+        .align-center { text-align: center; }
+        .align-right { text-align: right; }
+        .align-left { text-align: left; }
+        .mt0 { margin-top: 0; }
+        .mb0 { margin-bottom: 0; }
+        .word-break-all { word-break: break-all; }
 
-        .word-break-all {
-            word-break: break-all;
+        @media only screen and (max-width: 620px) {
+            .container {
+                padding: 16px 10px !important;
+            }
+            .wrapper {
+                padding: 22px 18px !important;
+            }
         }
     </style>
 </head>
 <body>
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="body">
     <tr>
-        <td>&nbsp;</td>
         <td class="container">
             <div class="content">
 
@@ -270,15 +247,13 @@
                         <?php if(!empty(settings()->main->logo_email)): ?>
                             <img src="<?= \Altum\Uploads::get_full_url('logo_email') . settings()->main->logo_email ?>" class="logo" alt="<?= settings()->main->title ?>" />
                         <?php else: ?>
-                            <h1><?= settings()->main->title ?></h1>
+                            <img src="<?= ASSETS_FULL_URL . 'images/logo.png' ?>" class="logo" alt="<?= settings()->main->title ?>" />
                         <?php endif ?>
                     </a>
                 </div>
 
                 <!-- START CENTERED WHITE CONTAINER -->
-                <table role="presentation" class="main">
-
-                    <!-- START MAIN CONTENT AREA -->
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main">
                     <tr>
                         <td class="wrapper"<?= ($data->capitalize ?? false) ? ' style="text-transform: uppercase;"' : '' ?>>
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0">
@@ -293,8 +268,8 @@
                                 <hr />
                                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
-                                        <td class="note align-center">
-                                            <small><?= sprintf(l('global.emails.is_broadcast', $data->language), '<a href="' . url('account') . '">', '</a>') ?></small>
+                                        <td class="note-box">
+                                            <?= sprintf(l('global.emails.is_broadcast', $data->language), '<a href="' . url('account') . '">', '</a>') ?>
                                         </td>
                                     </tr>
                                 </table>
@@ -304,33 +279,31 @@
                                 <hr />
                                 <table width="100%" cellpadding="0" cellspacing="0" role="presentation">
                                     <tr>
-                                        <td class="note align-center">
-                                            <small><?= sprintf(l('global.emails.anti_phishing_code', $data->language), '<strong>' . $data->anti_phishing_code . '</strong>') ?></small>
+                                        <td class="note-box">
+                                            <?= sprintf(l('global.emails.anti_phishing_code', $data->language), '<strong>' . $data->anti_phishing_code . '</strong>') ?>
                                         </td>
                                     </tr>
                                 </table>
                             <?php endif ?>
                         </td>
                     </tr>
-
-                    <!-- END MAIN CONTENT AREA -->
                 </table>
 
                 <!-- START FOOTER -->
                 <div class="footer">
                     <p class="content-block powered-by mb0">
-                        <?= sprintf(l('global.emails.copyright', $data->language), date('Y'), '<a href="' . url() . '">' . settings()->main->title . '</a>' . ' • ' . rtrim(remove_url_protocol_from_url(SITE_URL), '/')) ?>
+                        <?= sprintf(l('global.emails.copyright', $data->language), date('Y'), '<a href="' . url() . '">' . settings()->main->title . '</a>' . ' &bull; ' . rtrim(remove_url_protocol_from_url(SITE_URL), '/')) ?>
                     </p>
                 </div>
                 <!-- END FOOTER -->
 
                 <!-- SOCIALS -->
                 <?php if(settings()->smtp->display_socials): ?>
-                    <div class="content-block" style="text-align: center">
+                    <div class="content-block" style="text-align: center; padding-top: 10px;">
                         <?php foreach(require APP_PATH . 'includes/admin_socials.php' as $key => $value): ?>
                             <?php if(isset(settings()->socials->{$key}) && !empty(settings()->socials->{$key})): ?>
-                                <a href="<?= sprintf($value['format'], settings()->socials->{$key}) ?>" style="padding-right: 5px; padding-left: 5px; line-height: 30px;text-decoration: none !important;" target="_blank" title="<?= $value['name'] ?>">
-                                    <img src="<?= ASSETS_FULL_URL . 'images/email/' . $key . '.png' ?>" style="width: 20px; height: auto;" width="20" height="auto" alt="<?= $value['name'] ?>" />
+                                <a href="<?= sprintf($value['format'], settings()->socials->{$key}) ?>" style="padding: 0 6px; line-height: 28px; text-decoration: none !important; display: inline-block;" target="_blank" title="<?= $value['name'] ?>">
+                                    <img src="<?= ASSETS_FULL_URL . 'images/email/' . $key . '.png' ?>" style="width: 18px; height: auto;" width="18" height="auto" alt="<?= $value['name'] ?>" />
                                 </a>
                             <?php endif ?>
                         <?php endforeach ?>
@@ -340,16 +313,14 @@
 
                 <!-- COMPANY -->
                 <?php if(settings()->smtp->company_details): ?>
-                    <div class="footer">
-                        <p class="content-block" style="text-align: center"><?= nl2br(settings()->smtp->company_details) ?></p>
+                    <div class="footer" style="margin-top: 6px;">
+                        <p class="content-block" style="text-align: center; margin: 0;"><?= nl2br(settings()->smtp->company_details) ?></p>
                     </div>
                 <?php endif ?>
                 <!-- END COMPANY -->
 
-                <!-- END CENTERED WHITE CONTAINER -->
             </div>
         </td>
-        <td>&nbsp;</td>
     </tr>
 </table>
 </body>
