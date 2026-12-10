@@ -1,4 +1,55 @@
 <?php defined('ALTUMCODE') || die() ?>
+<?php
+$email_logo_url = !empty(settings()->main->logo_email)
+    ? \Altum\Uploads::get_full_url('logo_email') . settings()->main->logo_email
+    : ASSETS_FULL_URL . 'images/logo.png?v=' . PRODUCT_CODE;
+
+$formatted_content = $data->content;
+$is_otp_email = false;
+$otp_digits_html = '';
+
+if(preg_match('/<strong>\s*([0-9]{4,8})\s*<\/strong>/i', $formatted_content, $otp_matches)) {
+    $is_otp_email = true;
+    $otp_code = $otp_matches[1];
+    $digits = str_split($otp_code);
+
+    $otp_cells = '';
+    foreach($digits as $digit) {
+        $otp_cells .= '<td align="center" valign="middle" style="padding: 0 5px;">'
+            . '<div style="width: 44px; height: 48px; line-height: 48px; border: 1.5px solid #1084cd; border-radius: 10px; background-color: #ffffff; color: #0b2239; font-family: \'Montserrat\', \'Raleway\', -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, monospace; font-size: 22px; font-weight: 700; text-align: center; box-shadow: 0 2px 6px rgba(16, 132, 205, 0.08);">'
+            . htmlspecialchars($digit)
+            . '</div>'
+            . '</td>';
+    }
+
+    $otp_digits_html = '<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: auto !important; margin: 22px 0;"><tr>' . $otp_cells . '</tr></table>';
+
+    $formatted_content = str_replace(
+        $otp_matches[0],
+        '<strong style="color: #0b2239; font-weight: 700;">' . $otp_code . '</strong>',
+        $formatted_content
+    );
+    $formatted_content = '<div style="margin-bottom: 6px;">' . $formatted_content . '</div>' . $otp_digits_html;
+}
+
+/* Detect email purpose for appropriate hero eyebrow & heading */
+if($is_otp_email) {
+    $hero_eyebrow = 'THANKS FOR SIGNING UP!';
+    $hero_heading = 'Verify Your E-Mail Address';
+} elseif(stripos($formatted_content, 'reset-password') !== false || stripos($formatted_content, 'lost-password') !== false || stripos($formatted_content, 'password') !== false) {
+    $hero_eyebrow = 'ACCOUNT SECURITY';
+    $hero_heading = 'Reset Your Password';
+} elseif(stripos($formatted_content, 'activate-user') !== false) {
+    $hero_eyebrow = 'WELCOME TO ' . strtoupper(settings()->main->title);
+    $hero_heading = 'Activate Your Account';
+} elseif(stripos($formatted_content, 'ticket') !== false) {
+    $hero_eyebrow = 'SUPPORT DESK';
+    $hero_heading = 'Support Ticket Update';
+} else {
+    $hero_eyebrow = strtoupper(settings()->main->title) . ' NOTIFICATION';
+    $hero_heading = !empty($data->title) ? $data->title : settings()->main->title;
+}
+?>
 
 <!doctype html>
 <html lang="<?= \Altum\Language::$active_languages[$data->language] ?>" dir="<?= l('direction', $data->language) ?>">
@@ -70,20 +121,6 @@
             font-weight: 600;
         }
 
-        code, pre, .otp-code {
-            display: inline-block;
-            background-color: #f0f9ff;
-            border: 1px solid #bae6fd;
-            border-radius: 8px;
-            color: #0b2239;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: 0.14em;
-            padding: 8px 14px;
-            margin: 4px 0;
-        }
-
         hr {
             border: 0;
             border-top: 1px solid #e2e8f0;
@@ -106,14 +143,14 @@
 
         .btn table td {
             background-color: #1084cd;
-            border-radius: 10px;
+            border-radius: 8px;
             text-align: center;
         }
 
         .btn a {
             background-color: #1084cd;
             border: solid 1px #1084cd;
-            border-radius: 10px;
+            border-radius: 8px;
             box-sizing: border-box;
             color: #ffffff !important;
             cursor: pointer;
@@ -173,10 +210,13 @@
 
         @media only screen and (max-width: 620px) {
             .container {
-                padding: 16px 10px !important;
+                padding: 14px 8px !important;
             }
             .wrapper {
-                padding: 22px 18px !important;
+                padding: 24px 18px !important;
+            }
+            .hero-banner {
+                padding: 26px 18px !important;
             }
         }
     </style>
@@ -187,24 +227,47 @@
         <td class="container" align="center" style="padding: 28px 16px;">
             <div class="content" style="max-width: 600px; width: 100%; margin: 0 auto; text-align: left;">
 
-                <div class="header align-center" style="padding: 0 0 20px 0; text-align: center;">
-                    <a href="<?= url() ?>" style="text-decoration: none; display: inline-block;">
-                        <?php if(!empty(settings()->main->logo_email)): ?>
-                            <img src="<?= \Altum\Uploads::get_full_url('logo_email') . settings()->main->logo_email ?>" class="logo" alt="<?= settings()->main->title ?>" style="height: 36px; max-height: 36px; width: auto; display: block; margin: 0 auto;" />
-                        <?php else: ?>
-                            <img src="<?= ASSETS_FULL_URL . 'images/logo.png' ?>" class="logo" alt="<?= settings()->main->title ?>" style="height: 36px; max-height: 36px; width: auto; display: block; margin: 0 auto;" />
-                        <?php endif ?>
-                    </a>
-                </div>
-
                 <!-- START CENTERED WHITE CONTAINER -->
-                <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-top: 4px solid #1084cd; border-radius: <?= settings()->smtp->main_container_border_radius ?? '12' ?>px; width: 100%; overflow: hidden; box-shadow: 0 4px 16px rgba(11, 34, 57, 0.05);">
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" class="main" style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: <?= settings()->smtp->main_container_border_radius ?? '14' ?>px; width: 100%; overflow: hidden; box-shadow: 0 6px 24px rgba(11, 34, 57, 0.06);">
+
+                    <!-- TOP BRAND BAR -->
                     <tr>
-                        <td class="wrapper" style="padding: 32px 30px; font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.65; color: #1e3a58;<?= ($data->capitalize ?? false) ? ' text-transform: uppercase;' : '' ?>">
+                        <td align="center" style="background-color: #ffffff; padding: 22px 24px; text-align: center;">
+                            <a href="<?= url() ?>" style="text-decoration: none; display: inline-block;">
+                                <img src="<?= $email_logo_url ?>" class="logo" alt="<?= settings()->main->title ?>" style="height: 36px; max-height: 36px; width: auto; display: block; margin: 0 auto;" />
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- BRAND BLUE HERO BANNER -->
+                    <tr>
+                        <td class="hero-banner" align="center" style="background-color: #1084cd; background: linear-gradient(135deg, #0c6fae 0%, #1084cd 100%); padding: 32px 28px; text-align: center; color: #ffffff;">
+                            <!-- Hairline + Mail Icon Divider -->
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 180px !important; margin: 0 auto 14px auto;">
+                                <tr>
+                                    <td valign="middle" style="width: 68px; border-bottom: 1px solid rgba(255, 255, 255, 0.45); height: 1px; font-size: 0; line-height: 0;">&nbsp;</td>
+                                    <td align="center" valign="middle" style="width: 44px; color: #ffffff; font-size: 16px; line-height: 1; padding: 0 8px;">&#9993;</td>
+                                    <td valign="middle" style="width: 68px; border-bottom: 1px solid rgba(255, 255, 255, 0.45); height: 1px; font-size: 0; line-height: 0;">&nbsp;</td>
+                                </tr>
+                            </table>
+
+                            <div style="font-family: 'Montserrat', 'Raleway', Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255, 255, 255, 0.9); margin: 0 0 8px 0;">
+                                <?= htmlspecialchars($hero_eyebrow) ?>
+                            </div>
+
+                            <h1 style="font-family: 'Montserrat', 'Raleway', Arial, sans-serif; font-size: 24px; font-weight: 700; color: #ffffff; margin: 0; line-height: 1.25; letter-spacing: -0.02em;">
+                                <?= htmlspecialchars($hero_heading) ?>
+                            </h1>
+                        </td>
+                    </tr>
+
+                    <!-- MAIN CONTENT BODY -->
+                    <tr>
+                        <td class="wrapper" style="padding: 34px 34px 30px 34px; font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.7; color: #1e3a58;">
                             <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
                                 <tr>
-                                    <td style="font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.65; color: #1e3a58;">
-                                        <?= $data->content ?>
+                                    <td style="font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif; font-size: 15px; line-height: 1.7; color: #1e3a58;">
+                                        <?= $formatted_content ?>
                                     </td>
                                 </tr>
                             </table>
@@ -237,7 +300,7 @@
                 <!-- START FOOTER -->
                 <div class="footer" style="margin-top: 20px; text-align: center; width: 100%;">
                     <p class="content-block powered-by mb0" style="color: #537596; font-size: 12px; line-height: 1.5; text-align: center; margin: 0;">
-                        <?= sprintf(l('global.emails.copyright', $data->language), date('Y'), '<a href="' . url() . '" style="color: #0b2239; font-weight: 700; text-decoration: none;">' . settings()->main->title . '</a>' . ' &bull; ' . rtrim(remove_url_protocol_from_url(SITE_URL), '/')) ?>
+                        <?= sprintf(l('global.emails.copyright', $data->language), date('Y'), '<a href="' . url() . '" style="color: #0b2239; font-weight: 700; text-decoration: none;">' . settings()->main->title . '</a>') ?>
                     </p>
                 </div>
                 <!-- END FOOTER -->
