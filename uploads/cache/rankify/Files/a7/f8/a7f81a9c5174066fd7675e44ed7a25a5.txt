@@ -1,1 +1,1 @@
-a:6:{s:1:"k";s:22:"audits_chart?user_id=1";s:1:"d";a:0:{}s:1:"g";a:0:{}s:1:"e";O:8:"DateTime":3:{s:4:"date";s:26:"2026-12-09 17:17:59.691981";s:13:"timezone_type";i:3;s:8:"timezone";s:3:"UTC";}s:1:"m";N;s:1:"c";N;}
+a:6:{s:1:"k";s:22:"audits_chart?user_id=1";s:1:"d";a:0:{}s:1:"g";a:0:{}s:1:"e";O:8:"DateTime":3:{s:4:"date";s:26:"2026-12-10 20:24:20.910495";s:13:"timezone_type";i:3;s:8:"timezone";s:3:"UTC";}s:1:"m";N;s:1:"c";N;}

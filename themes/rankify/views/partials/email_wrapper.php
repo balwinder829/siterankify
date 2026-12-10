@@ -142,17 +142,17 @@ if($is_otp_email) {
         }
 
         .btn table td {
-            background-color: #1084cd;
-            border-radius: 8px;
+            background-color: <?= settings()->smtp->button_background_color ?? '#1084cd' ?>;
+            border-radius: <?= settings()->smtp->button_border_radius ?? '8' ?>px;
             text-align: center;
         }
 
         .btn a {
-            background-color: #1084cd;
-            border: solid 1px #1084cd;
-            border-radius: 8px;
+            background-color: <?= settings()->smtp->button_background_color ?? '#1084cd' ?>;
+            border: solid 1px <?= settings()->smtp->button_background_color ?? '#1084cd' ?>;
+            border-radius: <?= settings()->smtp->button_border_radius ?? '8' ?>px;
             box-sizing: border-box;
-            color: #ffffff !important;
+            color: <?= settings()->smtp->button_text_color ?? '#ffffff' ?> !important;
             cursor: pointer;
             display: inline-block;
             font-family: 'Montserrat', 'Raleway', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -165,8 +165,9 @@ if($is_otp_email) {
 
         .btn-primary table td,
         .btn-primary a {
-            background-color: #1084cd !important;
-            border-color: #1084cd !important;
+            background-color: <?= settings()->smtp->button_background_color ?? '#1084cd' ?> !important;
+            border-color: <?= settings()->smtp->button_background_color ?? '#1084cd' ?> !important;
+            color: <?= settings()->smtp->button_text_color ?? '#ffffff' ?> !important;
         }
 
         .note-box {
