@@ -18,6 +18,7 @@ namespace Altum\Controllers;
 
 use Altum\Alerts;
 use Altum\Captcha;
+use Altum\Logger;
 
 defined('ALTUMCODE') || die();
 
@@ -83,7 +84,17 @@ class Contact extends Controller {
                 Alerts::add_field_error('captcha', l('global.error_message.invalid_captcha'));
             }
 
+            /* IP rate limiter: max 3 contact submissions per 10 minutes */
+            $minutes_ago_datetime = (new \DateTime())->modify('-10 minutes')->format('Y-m-d H:i:s');
+            $recent_submissions = db()->where('ip', get_ip())->where('type', 'contact.form_submission')->where('datetime', $minutes_ago_datetime, '>=')->getValue('users_logs', 'COUNT(*)');
+            if($recent_submissions >= 3) {
+                Alerts::add_error(sprintf(l('global.error_message.limit_try_again'), 10, l('global.date.minutes')));
+            }
+
             if(!Alerts::has_field_errors() && !Alerts::has_errors()) {
+
+                /* Log the submission for rate limiting */
+                Logger::users(is_logged_in() ? $this->user->user_id : 0, 'contact.form_submission');
 
                 /* Save submission (non-blocking if table is missing) */
                 $source = input_clean($_POST['source'] ?? 'contact', 32);
