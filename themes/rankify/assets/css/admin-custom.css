@@ -1911,3 +1911,62 @@ body.admin-sidebar-opened .admin-sidebar {
 .admin-kpi-card-highlight {
     background: linear-gradient(135deg, #ffffff 0%, #f0f9ff 100%);
 }
+
+
+/* --- Responsive xl Display & Order Bridge + Admin Settings Tabs --- */
+@media (min-width: 1200px) {
+    .d-xl-none { display: none !important; }
+    .d-xl-flex { display: flex !important; }
+    .d-xl-block { display: block !important; }
+    .order-xl-0 { order: 0 !important; }
+    .order-xl-1 { order: 1 !important; }
+}
+
+.admin-content .nav-pills {
+    gap: 0.2rem;
+}
+
+.admin-content .nav-pills .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.55rem 0.85rem;
+    border-radius: 0.65rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-text-body, #1e3a58);
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-content .nav-pills .nav-link:hover {
+    background-color: rgba(16, 132, 205, 0.08);
+    color: var(--color-brand, #1084cd);
+}
+
+.admin-content .nav-pills .nav-link.active {
+    background-color: var(--color-brand, #1084cd) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 8px rgba(16, 132, 205, 0.25);
+}
+
+.admin-content .nav-pills .nav-link.active i,
+.admin-content .nav-pills .nav-link.active svg {
+    color: #ffffff !important;
+}
+
+.admin-content .nav-pills .bg-gray-200 {
+    background-color: #f8fafc !important;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem !important;
+    padding: 0.35rem;
+}
+
+.admin-content .custom-select {
+    background-color: #ffffff;
+    border: 1px solid var(--color-border, #e2e8f0);
+    border-radius: 0.75rem;
+    padding: 0.6rem 2rem 0.6rem 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-title, #0b2239);
+    height: auto;
+}
