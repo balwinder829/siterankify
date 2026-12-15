@@ -87,6 +87,17 @@ class Register extends Controller {
                 session_unset_key('otp_register_is_newsletter_subscribed');
             }
 
+            /* IP rate limiter: max 5 registration/OTP requests per 15 minutes */
+            if(!session_has('otp_register_required')) {
+                $minutes_ago_datetime = (new \DateTime())->modify('-15 minutes')->format('Y-m-d H:i:s');
+                $recent_attempts = db()->where('ip', get_ip())->where('type', 'register.attempt')->where('datetime', $minutes_ago_datetime, '>=')->getValue('users_logs', 'COUNT(*)');
+                if($recent_attempts >= 5) {
+                    Alerts::add_error(sprintf(l('global.error_message.limit_try_again'), 15, l('global.date.minutes')));
+                } else {
+                    Logger::users(0, 'register.attempt');
+                }
+            }
+
             if(session_has('otp_register_required')) {
                 $_POST['otp_token'] = isset($_POST['otp_token']) ? query_clean(str_replace(' ', '', $_POST['otp_token'] ?? '')) : null;
                 if(empty($_POST['otp_token'])) {

@@ -55,6 +55,15 @@ class ResendActivation extends Controller {
                 Alerts::add_field_error('captcha', l('global.error_message.invalid_captcha'));
             }
 
+            /* Always-on IP rate limiter: max 3 requests per 15 minutes per IP */
+            if(!settings()->users->resend_activation_lockout_is_enabled) {
+                $minutes_ago_datetime = (new \DateTime())->modify('-15 minutes')->format('Y-m-d H:i:s');
+                $recent_fails = db()->where('ip', get_ip())->where('type', 'resend_activation.request_sent')->where('datetime', $minutes_ago_datetime, '>=')->getValue('users_logs', 'COUNT(*)');
+                if($recent_fails >= 3) {
+                    Alerts::add_error(sprintf(l('global.error_message.limit_try_again'), 15, l('global.date.minutes')));
+                }
+            }
+
             /* Make sure to check against the limiter */
             if(settings()->users->resend_activation_lockout_is_enabled) {
                 $minutes_ago_datetime = (new \DateTime())->modify('-' . settings()->users->resend_activation_lockout_time . ' minutes')->format('Y-m-d H:i:s');
