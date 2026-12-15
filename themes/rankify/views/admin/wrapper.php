@@ -30,8 +30,10 @@
         <?php endforeach ?>
     <?php endif ?>
 
-    <?php if(!empty(settings()->main->favicon)): ?>
+    <?php if(!empty(settings()->main->favicon) && file_exists(UPLOADS_PATH . 'favicon/' . settings()->main->favicon)): ?>
         <link href="<?= settings()->main->favicon_full_url ?>" rel="icon" />
+    <?php else: ?>
+        <link href="<?= ASSETS_FULL_URL ?>images/favicon.svg?v=<?= PRODUCT_CODE ?>" rel="icon" type="image/svg+xml" />
     <?php endif ?>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" rel="stylesheet" media="screen,print">

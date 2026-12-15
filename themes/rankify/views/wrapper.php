@@ -49,8 +49,10 @@
             <?php endif ?>
         <?php endif ?>
 
-        <?php if(!empty(settings()->main->favicon)): ?>
+        <?php if(!empty(settings()->main->favicon) && file_exists(UPLOADS_PATH . 'favicon/' . settings()->main->favicon)): ?>
             <link href="<?= settings()->main->favicon_full_url ?>" rel="icon" />
+        <?php else: ?>
+            <link href="<?= ASSETS_FULL_URL ?>images/favicon.svg?v=<?= PRODUCT_CODE ?>" rel="icon" type="image/svg+xml" />
         <?php endif ?>
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
