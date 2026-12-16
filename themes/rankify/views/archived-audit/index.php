@@ -3010,7 +3010,7 @@ $php_has_logo_permission = is_logged_in() && (
                                             </div>
                                             &copy; <span id="wl_preview_year">2026</span> <span id="wl_preview_footer_company">SiteRankify</span>. All rights reserved.
                                         </div>
-                                        <div id="wl_preview_domain_text" class="font-weight-bold text-primary" style="font-size: 9px;">siteanalysistool.com</div>
+                                        <div id="wl_preview_domain_text" class="font-weight-bold text-primary" style="font-size: 9px;">siterankify.sortiqsolutions.com</div>
                                     </div>
                                 </div>
                             </div>
@@ -4024,7 +4024,7 @@ $php_has_logo_permission = is_logged_in() && (
             if (wlPreviewEmail) wlPreviewEmail.innerText = email || support_email;
             if (wlPreviewPhone) wlPreviewPhone.innerText = phone;
             if (wlPreviewFooterCompany) wlPreviewFooterCompany.innerText = company || 'SiteRankify';
-            if (wlPreviewDomainText) wlPreviewDomainText.innerText = domain || 'siteanalysistool.com';
+            if (wlPreviewDomainText) wlPreviewDomainText.innerText = domain || 'siterankify.sortiqsolutions.com';
             if (wlPreviewYear) wlPreviewYear.innerText = new Date().getFullYear();
 
             if (wlPreviewEmailBlock) {

@@ -2706,7 +2706,7 @@ $has_full_access = $data->has_full_access;
                                             </div>
                                             &copy; <span id="wl_preview_year">2026</span> <span id="wl_preview_footer_company">Site Analysis Tool</span>. All rights reserved.
                                         </div>
-                                        <div id="wl_preview_domain_text" class="font-weight-bold text-primary" style="font-size: 9px;">siteanalysistool.com</div>
+                                        <div id="wl_preview_domain_text" class="font-weight-bold text-primary" style="font-size: 9px;">siterankify.sortiqsolutions.com</div>
                                     </div>
                                 </div>
                             </div>
@@ -2949,7 +2949,7 @@ $has_full_access = $data->has_full_access;
             if (wlPreviewEmail) wlPreviewEmail.innerText = email || support_email;
             if (wlPreviewPhone) wlPreviewPhone.innerText = phone;
             if (wlPreviewFooterCompany) wlPreviewFooterCompany.innerText = company || 'Site Analysis Tool';
-            if (wlPreviewDomainText) wlPreviewDomainText.innerText = domain || 'siteanalysistool.com';
+            if (wlPreviewDomainText) wlPreviewDomainText.innerText = domain || 'siterankify.sortiqsolutions.com';
             if (wlPreviewYear) wlPreviewYear.innerText = new Date().getFullYear();
 
             if (wlPreviewEmailBlock) {

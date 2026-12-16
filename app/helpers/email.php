@@ -19,7 +19,7 @@ defined('ALTUMCODE') || die();
 function get_support_email() {
     $emails = !empty(settings()->email_notifications->emails) ? explode(',', settings()->email_notifications->emails) : [];
     $support_email = !empty(settings()->email_notifications->support_email) ? settings()->email_notifications->support_email : reset($emails);
-    return $support_email ?: 'siteanalysistool@gmail.com';
+    return $support_email ?: 'sortiqsolutions@gmail.com';
 }
 
 function get_email_template($email_template_subject_array, $email_template_subject, $email_template_body_array, $email_template_body) {
