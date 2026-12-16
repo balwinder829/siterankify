@@ -254,7 +254,7 @@
         </div>
 
         <div class="flex justify-end">
-            <button type="submit" name="submit" class="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer border-0 inline-flex items-center justify-center gap-2">
+            <button type="submit" name="submit" data-loading-text="Saving changes..." class="w-full sm:w-auto px-6 py-3 sm:py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all cursor-pointer border-0 inline-flex items-center justify-center gap-2">
                 <i class="fas fa-check text-[11px]"></i>
                 <span><?= l('global.update') ?></span>
             </button>
