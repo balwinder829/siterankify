@@ -653,3 +653,20 @@ if(document.readyState === 'loading') {
 } else {
     init_alert_auto_dismiss();
 }
+
+/* Global submit button loading state */
+document.addEventListener('submit', function(event) {
+    const form = event.target;
+    if(!form || form.dataset.noLoading !== undefined || (form.getAttribute('method') || '').toLowerCase() === 'get' || form.getAttribute('target') === '_blank') {
+        return;
+    }
+    const btn = form.querySelector('button[type="submit"]:not([data-no-loading])');
+    if(btn && !btn.dataset.submitting) {
+        btn.dataset.submitting = '1';
+        const label = btn.dataset.loadingText || 'Processing...';
+        btn.innerHTML = `<i class="fas fa-circle-notch fa-spin mr-1.5"></i><span>${label}</span>`;
+        btn.style.opacity = '0.8';
+        btn.style.cursor = 'not-allowed';
+        setTimeout(() => { btn.disabled = true; }, 0);
+    }
+});
