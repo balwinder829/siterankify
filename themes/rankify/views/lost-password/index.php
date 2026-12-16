@@ -13,6 +13,7 @@
     </div>
 
     <form action="" method="post" class="space-y-4" role="form">
+        <input type="hidden" name="token" value="<?= \Altum\Csrf::get() ?>" />
         <div class="space-y-1">
             <label for="email" class="block text-xs font-bold text-slate-700 uppercase tracking-wider"><?= l('global.email') ?></label>
             <input id="email" type="email" name="email" class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 text-sm focus:outline-none focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-500/15 transition-all font-medium <?= \Altum\Alerts::has_field_errors('email') ? 'border-rose-500' : null ?>" value="<?= $data->values['email'] ?>" required="required" autofocus="autofocus" />

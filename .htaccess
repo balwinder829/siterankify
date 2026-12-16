@@ -6,3 +6,23 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteRule ^(.*)$ index.php?altum=$1 [QSA,L]
 </IfModule>
+
+
+<IfModule mod_headers.c>
+    # Clickjacking & MIME-sniffing protection
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+
+    # HSTS (only over HTTPS so local HTTP dev is unaffected)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains" env=HTTPS
+
+    # Content Security Policy (compatible with Tailwind CDN, Bootstrap CDN, Google Fonts, FontAwesome)
+    Header always set Content-Security-Policy "default-src 'self' https: data: blob: 'unsafe-inline' 'unsafe-eval'; frame-ancestors 'self';"
+
+    # Hide server / token headers
+    Header always unset X-Powered-By
+    Header always unset X-XSRF-Token
+    Header always unset XSRF-Token
+</IfModule>

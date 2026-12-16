@@ -47,6 +47,10 @@ class LostPassword extends Controller {
             //ALTUMCODE:DEMO if(DEMO) Alerts::add_error('This command is blocked on the demo.');
 
             /* Check for any errors */
+            if(!\Altum\Csrf::check()) {
+                Alerts::add_error(l('global.error_message.invalid_csrf_token'));
+            }
+
             if(settings()->captcha->lost_password_is_enabled && !$captcha->is_valid()) {
                 Alerts::add_field_error('captcha', l('global.error_message.invalid_captcha'));
             }
