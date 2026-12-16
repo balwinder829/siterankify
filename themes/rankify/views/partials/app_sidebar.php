@@ -6,7 +6,7 @@
             <a href="<?= url() ?>" class="group inline-flex items-center text-decoration-none" data-logo>
                 <?= include_view(THEME_PATH . 'views/partials/logo.php', ['size' => 'md']) ?>
             </a>
-            <button type="button" id="app_sidebar_close" data-toggle-sidebar class="lg:hidden h-8 w-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer border-0 transition-colors" onclick="if(window.toggle_app_sidebar) window.toggle_app_sidebar();" aria-label="Close sidebar">
+            <button type="button" id="app_sidebar_close" data-toggle-sidebar class="lg:hidden h-8 w-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer border-0 transition-colors" aria-label="Close sidebar">
                 <i class="fas fa-times text-xs pointer-events-none"></i>
             </button>
         </div>

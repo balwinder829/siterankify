@@ -66,11 +66,25 @@
                 </label>
             </div>
 
-            <button type="submit" name="submit" class="w-full py-2.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm transition-colors cursor-pointer border-0">
-                Sign In
+            <button type="submit" name="submit" data-loading-text="Signing in..." class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-md shadow-blue-500/20 transition-all cursor-pointer border-0 inline-flex items-center justify-center gap-2">
+                <span>Sign In</span>
+                <i class="fas fa-arrow-right text-xs"></i>
             </button>
         <?php endif ?>
     </form>
+
+    <script>
+        document.querySelector('form')?.addEventListener('submit', function() {
+            const btn = this.querySelector('button[type="submit"]');
+            if(btn && !btn.dataset.submitting) {
+                btn.dataset.submitting = '1';
+                const label = btn.dataset.loadingText || 'Processing...';
+                btn.innerHTML = `<i class="fas fa-circle-notch fa-spin text-xs"></i><span>${label}</span>`;
+                btn.classList.add('opacity-80', 'cursor-not-allowed');
+                setTimeout(() => { btn.disabled = true; }, 0);
+            }
+        });
+    </script>
 
     <?php if(settings()->users->register_is_enabled): ?>
         <div class="text-center pt-3 border-t border-gray-100 text-sm text-gray-500">

@@ -153,7 +153,7 @@
 
                 <!-- Mobile Drawer Toggle Bar (< 1024px only; no header on desktop) -->
                 <div class="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 px-3.5 py-2.5 flex items-center justify-between d-print-none">
-                    <button class="h-9 w-9 rounded-xl bg-slate-100 hover:bg-slate-200/90 text-slate-700 hover:text-slate-900 border border-slate-200/90 flex items-center justify-center transition-all focus:outline-none cursor-pointer shadow-2xs shrink-0" type="button" id="app_menu_toggler" data-toggle-sidebar onclick="if(window.toggle_app_sidebar) window.toggle_app_sidebar();" aria-label="<?= l('global.accessibility.toggle_navigation') ?>">
+                    <button class="h-9 w-9 rounded-xl bg-slate-100 hover:bg-slate-200/90 text-slate-700 hover:text-slate-900 border border-slate-200/90 flex items-center justify-center transition-all focus:outline-none cursor-pointer shadow-2xs shrink-0" type="button" id="app_menu_toggler" data-toggle-sidebar aria-label="<?= l('global.accessibility.toggle_navigation') ?>">
                         <i class="fas fa-bars text-sm pointer-events-none"></i>
                     </button>
 

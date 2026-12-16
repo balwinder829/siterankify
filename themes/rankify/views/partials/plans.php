@@ -56,7 +56,7 @@ $cur_yearly_orig = $currency_code === 'INR' ? $inr_yearly_orig : $usd_yearly_ori
                     <p class="text-xs text-slate-500 m-0 mt-1 font-medium">Basic crawl metrics &amp; test</p>
                     <div class="mt-3 pt-3 border-t border-slate-100 w-full flex flex-col items-center justify-center">
                         <div class="flex items-baseline gap-1 justify-center">
-                            <span class="text-3xl font-black text-slate-900 tracking-tight leading-none">$0</span>
+                            <span class="text-3xl font-black text-slate-900 tracking-tight leading-none" data-currency-val data-usd="$0" data-inr="₹0"><?= (currency() === 'INR') ? '₹0' : '$0' ?></span>
                             <span class="text-xs text-slate-400 font-medium">/forever</span>
                         </div>
                         <span class="text-[11px] text-slate-400 mt-1 font-medium">No credit card required</span>
